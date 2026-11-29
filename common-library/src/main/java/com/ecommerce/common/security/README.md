@@ -280,6 +280,6 @@ public class ProductService {
 
 ## See Also
 
-- [SECURITY_GUIDE.md](../../SECURITY_GUIDE.md) - Comprehensive security guide
+- [COMMON_LIBRARY_SECURITY.md](../../../../../../../../docs/COMMON_LIBRARY_SECURITY.md) - Comprehensive security guide
 - [Auth0 Documentation](https://auth0.com/docs)
 - [Spring Security Reference](https://docs.spring.io/spring-security/reference/)

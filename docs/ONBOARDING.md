@@ -120,7 +120,7 @@ for d in frontend/*-mfe frontend/shell-app; do (cd "$d" && npm test -- --run); d
 cd e2e && npm install && npx playwright test
 ```
 
-Coverage targets and current numbers: [COVERAGE_REPORT.md](COVERAGE_REPORT.md).
+Coverage target: >80% statements, enforced in CI (see [ROADMAP.md](ROADMAP.md#performance-targets)).
 
 ---
 
@@ -132,7 +132,7 @@ Coverage targets and current numbers: [COVERAGE_REPORT.md](COVERAGE_REPORT.md).
 | Topic                       | Doc                                                          |
 |-----------------------------|--------------------------------------------------------------|
 | Architecture overview       | [ARCHITECTURE.md](ARCHITECTURE.md)                           |
-| Quick start                 | [../QUICKSTART.md](../QUICKSTART.md)                         |
+| Quick start                 | [QUICKSTART.md](QUICKSTART.md)                         |
 | Local dev profile           | [LOCAL_DEV_PROFILE.md](LOCAL_DEV_PROFILE.md)                 |
 | Auth0 setup                 | [AUTH0_SETUP.md](AUTH0_SETUP.md)                             |
 | API reference               | [API_DOCUMENTATION.md](API_DOCUMENTATION.md) + Swagger at `/swagger-ui.html` |

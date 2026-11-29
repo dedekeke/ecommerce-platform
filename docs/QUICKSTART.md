@@ -227,7 +227,7 @@ export MAVEN_OPTS="-Xmx1024m"
 | `./scripts/stop-all-services.sh` | Stop all running services |
 | `./scripts/check-services.sh` | Check service health status |
 
-See [scripts/README.md](scripts/README.md) for detailed script documentation.
+See [scripts/README.md](../scripts/README.md) for detailed script documentation.
 
 ## Next Steps
 
@@ -235,7 +235,7 @@ See [scripts/README.md](scripts/README.md) for detailed script documentation.
 2. **Check Monitoring**: View metrics in Grafana (http://localhost:3000)
 3. **View Traces**: Analyze request flows in Zipkin (http://localhost:9411)
 4. **Run Tests**: `mvn test` to run unit tests
-5. **Read Documentation**: Check [docs/](docs/) for detailed guides
+5. **Read Documentation**: Check [docs/](./) for detailed guides
 
 ## Service Port Reference
 
@@ -256,4 +256,4 @@ See [scripts/README.md](scripts/README.md) for detailed script documentation.
 
 ---
 
-For more detailed documentation, see [README.md](README.md) and [docs/](docs/).
+For more detailed documentation, see [README.md](../README.md) and [docs/](./).

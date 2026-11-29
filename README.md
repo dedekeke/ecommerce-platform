@@ -102,7 +102,7 @@ A production-ready e-commerce platform built with modern microservices architect
 
 ## Quick Start
 
-See [QUICKSTART.md](QUICKSTART.md) for detailed setup instructions.
+See [docs/QUICKSTART.md](docs/QUICKSTART.md) for detailed setup instructions.
 
 ### Prerequisites
 - Java 21 (JDK 21+)
@@ -191,42 +191,63 @@ See [docs/SCHEDULED_TASKS.md](docs/SCHEDULED_TASKS.md) for the complete list.
 
 ## Documentation Map
 
-All docs live in [`docs/`](docs/) with a back-link to this README. Organized by audience.
+All docs live in [`docs/`](docs/) (component READMEs stay next to their code). Organized by audience.
 
 ### Getting Started
 | Doc | Description |
 |-----|-------------|
-| [QUICKSTART.md](QUICKSTART.md) | Five-minute clone-to-running setup |
+| [docs/QUICKSTART.md](docs/QUICKSTART.md) | Five-minute clone-to-running setup |
 | [docs/ONBOARDING.md](docs/ONBOARDING.md) | 1–2 hour onboarding flow for new engineers |
 | [docs/LOCAL_DEV_PROFILE.md](docs/LOCAL_DEV_PROFILE.md) | Per-service `personal` profile setup |
 | [docs/IDEA_RUN_CONFIGURATIONS.md](docs/IDEA_RUN_CONFIGURATIONS.md) | IntelliJ IDEA run configurations |
 | [docs/AUTH0_SETUP.md](docs/AUTH0_SETUP.md) | Configure Auth0 tenant and apps |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Current status, open work, performance targets |
 
 ### Architecture & Patterns
 | Doc | Description |
 |-----|-------------|
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System architecture overview (C4) |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System architecture overview and key decisions |
 | [docs/INTEGRATION_PATTERNS.md](docs/INTEGRATION_PATTERNS.md) | Service-to-service patterns and contracts |
+| [docs/SAGA_PATTERNS.md](docs/SAGA_PATTERNS.md) | Order/refund saga orchestration |
+| [docs/RMA_SAGA.md](docs/RMA_SAGA.md) | Returns / RMA saga |
+| [docs/OUTBOX_PATTERN.md](docs/OUTBOX_PATTERN.md) | Transactional outbox |
+| [docs/GRAPHQL_BFF.md](docs/GRAPHQL_BFF.md) | GraphQL BFF in the gateway |
+| [docs/REALTIME_INVENTORY.md](docs/REALTIME_INVENTORY.md) | Inventory SSE stream |
+| [docs/RECOMMENDATIONS.md](docs/RECOMMENDATIONS.md) | Co-occurrence recommendations |
 | [docs/VIRTUAL_THREADS.md](docs/VIRTUAL_THREADS.md) | Java 21 virtual threads usage |
 | [docs/RESILIENCE_PATTERNS.md](docs/RESILIENCE_PATTERNS.md) | Resilience4j circuit breakers, retry, bulkhead |
 | [docs/CACHING_STRATEGY.md](docs/CACHING_STRATEGY.md) | Redis caching layer and TTLs |
 | [docs/SCHEDULED_TASKS.md](docs/SCHEDULED_TASKS.md) | Cron jobs and batch processing |
 | [docs/TRACING_SETUP.md](docs/TRACING_SETUP.md) | Distributed tracing with Zipkin |
+| [docs/FEATURE_FLAGS.md](docs/FEATURE_FLAGS.md) | Feature flag setup |
+| [docs/SCALING_AND_IMPROVEMENTS.md](docs/SCALING_AND_IMPROVEMENTS.md) | Long-term scaling roadmap |
+
+### Data
+| Doc | Description |
+|-----|-------------|
+| [docs/DB_INDEX_AUDIT.md](docs/DB_INDEX_AUDIT.md) | Index rationale behind the perf-index migrations |
+| [docs/db-connection-budget.md](docs/db-connection-budget.md) | Hikari pool sizes vs DB `max_connections` |
+| [docs/PARTITIONING.md](docs/PARTITIONING.md) | Orders table partitioning strategy |
 
 ### API & Frontend
 | Doc | Description |
 |-----|-------------|
 | [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) | REST API reference (also at `/swagger-ui.html`) |
+| [docs/API_VERSIONING.md](docs/API_VERSIONING.md) | API versioning and deprecation |
 | [docs/EMAIL_NOTIFICATIONS.md](docs/EMAIL_NOTIFICATIONS.md) | Notification flow and MailHog wiring |
 | [docs/MFE_INTEGRATION_TEST.md](docs/MFE_INTEGRATION_TEST.md) | Manual smoke test playbook for MFEs |
-| [docs/COVERAGE_REPORT.md](docs/COVERAGE_REPORT.md) | Frontend test coverage snapshot |
 | [docs/frontend-design-brief.md](docs/frontend-design-brief.md) | Design system, tokens, UI/UX guidelines |
+| [docs/zonejs-react-scheduler-analysis.md](docs/zonejs-react-scheduler-analysis.md) | Zone.js impact on React when Angular MFEs load |
 
 ### Operations & Production
 | Doc | Description |
 |-----|-------------|
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Deployment guide and known infra gaps |
 | [docs/OPERATIONS_RUNBOOK.md](docs/OPERATIONS_RUNBOOK.md) | On-call playbook: alerts, rollback, restart, DR |
 | [docs/BACKUP_AND_DR.md](docs/BACKUP_AND_DR.md) | RTO/RPO targets, restore runbooks per datastore |
+| [docs/CDN_DEPLOYMENT.md](docs/CDN_DEPLOYMENT.md) | CDN for frontend assets |
+| [docs/NATIVE_IMAGE.md](docs/NATIVE_IMAGE.md) | GraalVM native image PoC (api-gateway) |
+| [docs/dockerfile-checklist.md](docs/dockerfile-checklist.md) | Dockerfile conventions all services follow |
 | [docs/PERFORMANCE_TESTING.md](docs/PERFORMANCE_TESTING.md) | Load and performance test methodology |
 | [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Common issues and fixes |
 
@@ -234,6 +255,7 @@ All docs live in [`docs/`](docs/) with a back-link to this README. Organized by 
 | Doc | Description |
 |-----|-------------|
 | [docs/SECURITY.md](docs/SECURITY.md) | Security architecture (auth, headers, rate limits) |
+| [docs/COMMON_LIBRARY_SECURITY.md](docs/COMMON_LIBRARY_SECURITY.md) | Using the shared common-library security config |
 | [docs/SECURITY_SCAN.md](docs/SECURITY_SCAN.md) | OWASP ZAP scan procedure |
 
 ### Other
@@ -242,8 +264,6 @@ All docs live in [`docs/`](docs/) with a back-link to this README. Organized by 
 | [scripts/README.md](scripts/README.md) | Development scripts reference |
 | [k8s/README.md](k8s/README.md) | Kubernetes manifests and Kustomize overlays |
 | [monitoring/README.md](monitoring/README.md) | Loki/Promtail/Grafana stack |
-| [todo.md](todo.md) | Progress tracker |
-| [plan.md](plan.md) | Long-term development plan |
 
 ## Service Ports
 
@@ -329,12 +349,9 @@ Loki + Promtail + Grafana — see [monitoring/README.md](monitoring/README.md) f
 ### Backup & DR
 [docs/BACKUP_AND_DR.md](docs/BACKUP_AND_DR.md) — RTO 4h / RPO 1h, restore runbooks for every datastore, DR table-top template.
 
-## Upcoming
-- Frontend Shell and React Micro-Frontends
-- Angular Micro-Frontends
-- Testing, Optimization, Documentation
+## Roadmap
 
-See [plan.md](plan.md) for the complete development plan.
+See [docs/ROADMAP.md](docs/ROADMAP.md) for current status and open work.
 
 ## License
 

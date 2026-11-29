@@ -274,8 +274,8 @@ public class PerformanceTest extends AbstractIntegrationTest {
             System.out.println("    Max: " + max + "ms");
             System.out.println("    Average: " + String.format("%.2f", avg) + "ms");
 
-            // Assert performance targets from plan.md
-            assertTrue(p95 < 200, "p95 latency should be < 200ms (target from plan)");
+            // Assert performance targets from docs/ROADMAP.md
+            assertTrue(p95 < 200, "p95 latency should be < 200ms (target from roadmap)");
         }
 
         System.out.println("\n✓ Latency analysis completed");
@@ -298,7 +298,7 @@ public class PerformanceTest extends AbstractIntegrationTest {
         System.out.println("  - Lower memory overhead per thread");
         System.out.println("  - Better CPU utilization");
         System.out.println("  - Simplified async programming");
-        System.out.println("\nPerformance Targets (from plan.md):");
+        System.out.println("\nPerformance Targets (from docs/ROADMAP.md):");
         System.out.println("  - API response time: p95 < 200ms ✓");
         System.out.println("  - gRPC call latency: p95 < 50ms (tested separately)");
         System.out.println("  - Support 1000+ concurrent users ✓");

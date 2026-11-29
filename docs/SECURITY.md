@@ -379,7 +379,7 @@ The following changes were applied on branch `feature/security-hardening`:
 
 1. **Always use HTTPS in production** - HSTS header enforces this
 2. **Rotate Auth0 secrets regularly** - Use environment variables
-3. **Rotate the product-service MySQL password** - The credential `gahmaq-deqWit-4nixco` was previously committed to git history. The working tree is clean but the history is not. Rotate the credential and consider `git filter-repo` if the repository will be made public.
+3. **Rotate the product-service MySQL password** - A previously used credential is in git history. Rotate it; tracked in [ROADMAP.md](ROADMAP.md).
 4. **Configure Kafka broker ACLs** - Restrict write access to `order.created`, `payment.completed`, `order.shipped` topics to the order-service and payment-service principals only.
 5. **Review IP whitelist periodically** - Remove stale entries
 6. **Monitor rate limit breaches** - Indicates potential attacks

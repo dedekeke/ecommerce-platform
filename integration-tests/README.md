@@ -210,7 +210,7 @@ docker exec -it kafka kafka-topics --bootstrap-server localhost:9092 --delete --
 
 ## Performance Targets
 
-Tests verify the following performance targets (from plan.md):
+Tests verify the following performance targets (from [docs/ROADMAP.md](../docs/ROADMAP.md#performance-targets)):
 
 | Metric | Target | Test |
 |--------|--------|------|

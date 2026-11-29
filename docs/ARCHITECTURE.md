@@ -265,6 +265,12 @@ See [TRACING_SETUP.md](TRACING_SETUP.md) for tracing configuration.
 
 6. **Database per Service**: Each service owns its data.
 
+7. **Micro-frontends**: A React 19 shell (Module Federation) owns Auth0 login, routing and global state (Zustand). Customer-facing, high-traffic flows (Product Catalog, Cart, Checkout) are React MFEs; form-heavy back-office apps (User Dashboard, Admin Dashboard) are Angular MFEs.
+
+8. **Authorization at every hop**: The gateway validates Auth0 JWTs, but services enforce their own authorization too, because internal callers bypass the gateway. User identity always comes from the JWT `sub` claim, never from client-supplied fields.
+
+9. **Virtual threads only for I/O**: Database, HTTP/gRPC, Kafka and Redis calls run on virtual threads; CPU-heavy work (image processing) uses a dedicated platform-thread pool, and `synchronized` blocks are replaced with `ReentrantLock` to avoid pinning.
+
 ## Related Documentation
 
 - [VIRTUAL_THREADS.md](VIRTUAL_THREADS.md) - Virtual threads implementation
