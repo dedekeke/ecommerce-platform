@@ -269,7 +269,7 @@ See [TRACING_SETUP.md](TRACING_SETUP.md) for tracing configuration.
 
 8. **Authorization at every hop**: The gateway validates Auth0 JWTs, but services enforce their own authorization too, because internal callers bypass the gateway. User identity always comes from the JWT `sub` claim, never from client-supplied fields.
 
-9. **Virtual threads only for I/O**: Database, HTTP/gRPC, Kafka and Redis calls run on virtual threads; CPU-heavy work (image processing) uses a dedicated platform-thread pool, and `synchronized` blocks are replaced with `ReentrantLock` to avoid pinning.
+9. **Virtual threads for I/O**: Database, HTTP/gRPC, Kafka and Redis calls run on virtual threads. Guidelines: put CPU-bound work on a dedicated platform-thread pool, and prefer `ReentrantLock` over `synchronized` to avoid carrier-thread pinning.
 
 ## Related Documentation
 

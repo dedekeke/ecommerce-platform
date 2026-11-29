@@ -373,13 +373,14 @@ The following changes were applied on branch `feature/security-hardening`:
 - **Jackson type validator**: `ObjectMapper.DefaultTyping.NON_FINAL` in product-service Redis cache config replaced with `BasicPolymorphicTypeValidator` allowlisting application packages, preventing gadget-chain attacks via crafted cache payloads.
 - **window.__getAuthToken immutability**: Token bridge property defined with `Object.defineProperty(writable:false)` preventing MFE or extension hijacking.
 - **Idempotent retry policy**: All MFE axios clients now restrict 5xx retries to idempotent HTTP methods (GET, HEAD, OPTIONS, PUT, DELETE). POST/PATCH mutations are not retried on 5xx to prevent duplicate orders.
+- **Sort allowlist**: product-service `sortBy` is validated against an allowlist (`id`, `name`, `price`, `createdAt`, `updatedAt`, `stockQuantity`, `sku`) so JPA property paths can't be probed.
 - **Kafka replay guard**: Notification Kafka consumers now check the notification log for existing SENT/PENDING/RETRYING records before dispatching to prevent email spam via replay attacks.
 
 ## Security Best Practices
 
 1. **Always use HTTPS in production** - HSTS header enforces this
 2. **Rotate Auth0 secrets regularly** - Use environment variables
-3. **Rotate the product-service MySQL password** - A previously used credential is in git history. Rotate it; tracked in [ROADMAP.md](ROADMAP.md).
+3. **Rotate the product-service MySQL password** - A previously used credential appears in git history (several commits). Rotate it; tracked in [ROADMAP.md](ROADMAP.md).
 4. **Configure Kafka broker ACLs** - Restrict write access to `order.created`, `payment.completed`, `order.shipped` topics to the order-service and payment-service principals only.
 5. **Review IP whitelist periodically** - Remove stale entries
 6. **Monitor rate limit breaches** - Indicates potential attacks

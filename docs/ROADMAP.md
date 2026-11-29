@@ -41,8 +41,9 @@ roadmap in [SCALING_AND_IMPROVEMENTS.md](SCALING_AND_IMPROVEMENTS.md).
 - [ ] Real-Auth0 accessor race: checkout-mfe reads `window.__getAuthUserId` before the shell installs it (mock path fixed in #111).
 
 ### Security
-- [ ] Rotate the product-service MySQL password that was previously written into docs (see the 2026-11-29 cleanup PR); decide whether to purge it from history.
-- [ ] promotion-service `/validate` and `/apply` are `permitAll` — enumeration oracle and usage-burn risk; rate-limit or require a service credential on `/apply`.
+- [ ] **Do first:** rotate the product-service MySQL password — it was quoted in plaintext in docs and remains in public git history; decide whether to purge history.
+- [ ] promotion-service `/validate` is public, blunted only by the gateway per-IP rate limit — consider a stricter limit or captcha (`/apply` already requires a service credential).
+- [ ] Swagger UI forces `script-src 'unsafe-eval'` in the CSP — disable Swagger UI in prod and tighten `script-src`.
 - [ ] order-service opaque-id enumeration: normalize 403→404 for non-admin callers on `GET /orders/number/{n}` and `GET /returns/{rmaId}`.
 - [ ] product-service internal-caller scopes for legitimate service-to-service stock PATCHes now that #114 requires `SCOPE_admin`.
 - [ ] Add `NVD_API_KEY` repo secret so the OWASP dependency-check CVSS≥7 gate in `quality.yml` actually runs; triage CVEs.
@@ -60,6 +61,8 @@ roadmap in [SCALING_AND_IMPROVEMENTS.md](SCALING_AND_IMPROVEMENTS.md).
 ### Build
 - [ ] Service-tier Dockerfiles are not hermetic: 10 service Dockerfiles miss `common-logging` — apply the #97/#98 pattern, then flip the #117 drift guard to enforce.
 - [ ] shell-app prod build hardcodes federation remotes (`localhost:5001-5005`) and sets `minify: false`.
+- [ ] Coverage is not gated: add a JaCoCo `check` rule (root `pom.xml`) and vitest `coverage.thresholds` to enforce the 80% target.
+- [ ] order-service `OrderNumberGeneratorService.generateOrderNumber()` is `synchronized` (pins virtual threads) — switch to `ReentrantLock` or a DB sequence.
 - [ ] common-logging umbrella `<logger name="com.ecommerce">` is ineffective; DRY the prod-logging fragment copies.
 
 ### Verification (needs Docker / staging)
@@ -86,6 +89,6 @@ Referenced by `integration-tests/` (JMeter + `PerformanceTest`) and `performance
 | Concurrency | 1000+ concurrent users |
 | Throughput | 100+ orders/min |
 | Catalog size | 10,000+ products |
-| Coverage | > 80% (enforced) |
+| Coverage | > 80% (target, not yet gated in CI) |
 | Availability | 99.9% |
 | Accessibility | WCAG 2.1 AA |

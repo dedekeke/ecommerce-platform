@@ -120,7 +120,7 @@ for d in frontend/*-mfe frontend/shell-app; do (cd "$d" && npm test -- --run); d
 cd e2e && npm install && npx playwright test
 ```
 
-Coverage target: >80% statements, enforced in CI (see [ROADMAP.md](ROADMAP.md#performance-targets)).
+Coverage target: >80% statements, not yet gated in CI (see [ROADMAP.md](ROADMAP.md#performance-targets)).
 
 ---
 
