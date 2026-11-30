@@ -1,6 +1,5 @@
 # =============================================================================
 # Optimized Dockerfile for Inventory Service
-# Following dockerfile-checklist.md best practices
 # =============================================================================
 
 ARG JAVA_VERSION=21

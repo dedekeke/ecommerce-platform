@@ -1,5 +1,7 @@
 # Troubleshooting Guide
 
+> Back to [README](../README.md).
+
 This guide covers common issues and their solutions when running the E-Commerce Platform.
 
 ## Quick Diagnostics
@@ -370,8 +372,6 @@ curl -X POST "http://localhost:808X/actuator/loggers/com.ecommerce" \
 
 ## Related Documentation
 
-- [QUICKSTART.md](../QUICKSTART.md) - Getting started guide
+- [QUICKSTART.md](QUICKSTART.md) - Getting started guide
 - [scripts/README.md](../scripts/README.md) - Script documentation
-- [RESILIENCE_PATTERNS.md](RESILIENCE_PATTERNS.md) - Circuit breaker configuration
-- [CACHING_STRATEGY.md](CACHING_STRATEGY.md) - Redis caching
 - [SECURITY.md](SECURITY.md) - Security configuration

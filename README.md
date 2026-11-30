@@ -102,7 +102,7 @@ A production-ready e-commerce platform built with modern microservices architect
 
 ## Quick Start
 
-See [QUICKSTART.md](QUICKSTART.md) for detailed setup instructions.
+See [docs/QUICKSTART.md](docs/QUICKSTART.md) for detailed setup instructions.
 
 ### Prerequisites
 - Java 21 (JDK 21+)
@@ -163,7 +163,7 @@ ecommerce-platform/
 ## Key Patterns & Features
 
 ### Virtual Threads (Java 21)
-All services use virtual threads for improved concurrency on I/O-bound operations. See [docs/VIRTUAL_THREADS.md](docs/VIRTUAL_THREADS.md) for details.
+All services use virtual threads for improved concurrency on I/O-bound operations.
 
 ### Resilience Patterns
 - **Circuit Breaker**: Prevents cascade failures
@@ -171,37 +171,34 @@ All services use virtual threads for improved concurrency on I/O-bound operation
 - **Bulkhead**: Limits concurrent calls
 - **Time Limiter**: Enforces timeouts
 
-See [docs/RESILIENCE_PATTERNS.md](docs/RESILIENCE_PATTERNS.md) for configuration details.
-
 ### Caching Strategy
 - Product catalog: 1-hour TTL
 - Active promotions: 30-minute TTL
 - User profiles: 15-minute TTL
 - Cache warming on startup
 
-See [docs/CACHING_STRATEGY.md](docs/CACHING_STRATEGY.md) for implementation details.
-
 ### Scheduled Tasks
 - Cart cleanup: Daily at 2 AM
-- Expired reservations: Every 15 minutes
+- Expired reservations: Every 5 minutes
 - Abandoned orders: Daily at 4 AM
 - Sales reports: Daily at 1 AM
 
-See [docs/SCHEDULED_TASKS.md](docs/SCHEDULED_TASKS.md) for the complete list.
-
 ## Documentation
 
-| Document | Description |
-|----------|-------------|
-| [QUICKSTART.md](QUICKSTART.md) | Getting started guide |
-| [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) | API reference |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System architecture |
-| [docs/VIRTUAL_THREADS.md](docs/VIRTUAL_THREADS.md) | Virtual threads guide |
-| [docs/RESILIENCE_PATTERNS.md](docs/RESILIENCE_PATTERNS.md) | Resilience patterns |
-| [docs/CACHING_STRATEGY.md](docs/CACHING_STRATEGY.md) | Caching implementation |
-| [docs/SECURITY.md](docs/SECURITY.md) | Security architecture |
-| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Common issues |
-| [scripts/README.md](scripts/README.md) | Development scripts |
+| Doc | Description |
+|-----|-------------|
+| [docs/QUICKSTART.md](docs/QUICKSTART.md) | Clone-to-running local setup |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Services, communication, key decisions and patterns |
+| [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) | REST/GraphQL API reference (also at `/swagger-ui.html`) |
+| [docs/AUTH0_SETUP.md](docs/AUTH0_SETUP.md) | Configure the Auth0 tenant and apps |
+| [docs/SECURITY.md](docs/SECURITY.md) | Auth, headers, rate limits, trusted proxies |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Deploying with compose / k8s / Helm, known infra gaps |
+| [docs/OPERATIONS_RUNBOOK.md](docs/OPERATIONS_RUNBOOK.md) | On-call playbook (linked from Prometheus alerts) |
+| [docs/BACKUP_AND_DR.md](docs/BACKUP_AND_DR.md) | Backup, restore and DR runbooks |
+| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Common issues and fixes |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Current status, open work, performance targets |
+
+Component READMEs live next to their code (`scripts/`, `k8s/`, `helm/`, `monitoring/`, `e2e/`, `integration-tests/`, `performance-tests/k6/`).
 
 ## Service Ports
 
@@ -245,12 +242,51 @@ mvn jacoco:report
 ./scripts/check-services.sh
 ```
 
-## Upcoming
-- Frontend Shell and React Micro-Frontends
-- Angular Micro-Frontends
-- Testing, Optimization, Documentation
+## Deployment
 
-See [plan.md](plan.md) for the complete development plan.
+Production-readiness artifacts live alongside the source for the same workflow used in dev.
+
+### Production Docker Compose
+```bash
+cp production.env.example production.env   # then fill in real values
+docker compose -f docker-compose.prod.yml --env-file production.env up -d
+```
+- Resource limits, restart policies, json-file log rotation, no debug ports.
+- Image tags pin immutable SemVer (`ecommerce/<svc>:1.0.0`); see file header for tagging strategy.
+
+### Kubernetes (Kustomize)
+```bash
+kubectl apply -k k8s/overlays/staging
+kubectl apply -k k8s/overlays/production
+```
+- Manifests for 11 backends + 6 frontends.
+- HPA on `product-service`, `order-service`, `payment-service`.
+- Default-deny `NetworkPolicy` plus explicit allow rules.
+- See [k8s/README.md](k8s/README.md) for secret-management (sealed-secrets recommended).
+
+### Helm umbrella chart
+```bash
+helm upgrade --install ecommerce ./helm/ecommerce \
+  -f helm/ecommerce/values-prod.yaml \
+  -n ecommerce-prod --create-namespace
+```
+- 11 backend subcharts in `helm/ecommerce/charts/`.
+- `values.yaml`, `values-staging.yaml`, `values-prod.yaml`.
+
+### CI/CD
+- `.github/workflows/ci.yml` — PR build + test + lint + dependency scan.
+- `.github/workflows/cd-staging.yml` — push to `develop` → build/push images → helm-upgrade staging.
+- `.github/workflows/cd-production.yml` — `v*.*.*` tag → build/push → helm-upgrade prod (manual approval).
+
+### Centralized logging
+Loki + Promtail + Grafana — see [monitoring/README.md](monitoring/README.md) for install instructions and the bundled `services-logs` dashboard.
+
+### Backup & DR
+[docs/BACKUP_AND_DR.md](docs/BACKUP_AND_DR.md) — RTO 4h / RPO 1h, restore runbooks for every datastore, DR table-top template.
+
+## Roadmap
+
+See [docs/ROADMAP.md](docs/ROADMAP.md) for current status and open work.
 
 ## License
 
