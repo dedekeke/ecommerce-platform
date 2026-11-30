@@ -322,6 +322,7 @@ The deploy job declares `environment: production`. The gate is **GitHub environm
   ```
 - **`SECURITY_ENABLED=true`** everywhere (hardcoded in prod compose; confirm in k8s ConfigMaps) with real `AUTH0_ISSUER_URI` / `AUTH0_AUDIENCE`.
 - **`POSTGRES_MAX_CONNECTIONS` / `MYSQL_MAX_CONNECTIONS`** — must satisfy the [connection budget](ARCHITECTURE.md#patterns-in-this-codebase) at max replica counts (KEDA can scale order/payment to 8).
+- **Managed DBs (k8s/Helm)** — Postgres/MySQL are external there, so set `max_connections` on the managed instance: Postgres ≥ 186 (order 12×8, payment 5×8, inventory 5×4, user/cart 5×2, +10 reserve), MySQL ≥ 84 (product/promotion). Provider defaults (often 100) exhaust Hikari once order/payment scale out.
 - **Image tags** — immutable SemVer only, never `:latest` (policy in the `docker-compose.prod.yml` header).
 - **`TRACING_SAMPLING_PROBABILITY_PROD`** — keep ≈0.1; full-rate tracing overwhelms the single Zipkin collector.
 - **Secrets** via Vault + ESO ([k8s/secrets/README.md](../k8s/secrets/README.md)); remember the documented convention that `remoteRef.key` is the logical path (`services/payment-service`), never `kv/data/...`.

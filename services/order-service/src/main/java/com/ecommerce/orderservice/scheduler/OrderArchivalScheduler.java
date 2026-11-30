@@ -50,7 +50,6 @@ import java.time.ZoneOffset;
  *     <li>Bulk INSERT … SELECT … WHERE NOT EXISTS is a single round-trip in
  *         JDBC, vs. N+1 in JPA.</li>
  * </ul>
- *
  */
 @Component
 @Slf4j

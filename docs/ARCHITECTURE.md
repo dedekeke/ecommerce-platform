@@ -270,17 +270,17 @@ Key metrics:
 ## Patterns in this Codebase
 
 - **Sagas**: Order creation and refunds are orchestrated sagas in order-service (`saga/`) with compensating actions; Returns/RMA (`saga/rma/`) pauses between operator checkpoints (`requestReturn` → `markReceived` → `inspect`) and delegates the refund to `RefundOrchestrator`. Search de-boost/re-boost on stock changes is choreographed over Kafka.
-- **Transactional outbox**: order-, payment- and inventory-service write events to an outbox table in the same DB transaction; a poller relays them to Kafka. Consumers dedupe on the outbox event id, because duplicate delivery is the expected failure mode.
-- **Caching**: Redis cache-aside via Spring Cache (product, user, promotion), with explicit eviction on writes.
+- **Transactional outbox**: order-, payment- and inventory-service write events to an outbox table in the same DB transaction; a poller relays them to Kafka. Consumers are idempotent (the `outbox-event-id` header or a business key such as orderId), because duplicate delivery is the expected failure mode.
+- **Caching**: Redis cache-aside via Spring Cache (product, user, promotion, recommendation), with explicit eviction on writes; product-service layers an in-process L1 over Redis (`sync = true` against stampedes).
 - **Resilience**: Resilience4j circuit breaker, retry, bulkhead and time limiter around inter-service calls (e.g. cart → product fails fast with 503 + `Retry-After`; 4xx never trips the breaker).
 - **Scheduled jobs**: `@Scheduled` cron jobs (cart cleanup, expired reservations, abandoned orders, order archival, reports) with metrics; multi-replica safety (ShedLock) is pending in #112.
 - **API versioning**: the gateway serves `/api/v1/**` and legacy unversioned `/api/**`; unversioned responses carry `Deprecation: true` and a `Sunset` header.
-- **GraphQL BFF**: `/graphql` on the gateway aggregates catalog, product detail and recommendations into one round trip.
+- **GraphQL BFF**: `/graphql` on the gateway aggregates catalog, product detail, recommendations, cart and orders into one round trip.
 - **Real-time inventory**: `GET /api/inventory/stream` (Server-Sent Events, optional `productIds` filter) pushes `stock-update` events to the browser.
 - **Recommendations**: a streaming co-occurrence matrix in MongoDB, updated from `order.created`; idempotent via an orderId-keyed ledger.
 - **Feature flags**: env-var backed (`FEATURE_FLAG_<NAME>`, plus percentage rollouts) in common-library; move to Unleash once ~10 flags are active.
 - **Connection budget**: for each shared DB, `sum(pool size × max replicas) + ~10 admin reserve ≤ max_connections`. HPA/KEDA replica caps and `DB_POOL_SIZE` are sized to that, and `POSTGRES_MAX_CONNECTIONS` / `MYSQL_MAX_CONNECTIONS` must change in lockstep.
-- **Orders growth**: a nightly archival job moves old orders to `orders_archive`; range partitioning (`V_pending__partition_orders_table.sql.template`) is applied manually once `orders` passes ~50M rows.
+- **Orders growth**: a nightly archival job moves old orders to `orders_archive` (blocked on #116 — `orders_archive` schema drift); range partitioning (`V_pending__partition_orders_table.sql.template`) is applied manually once `orders` passes ~50M rows.
 
 ## Related Documentation
 

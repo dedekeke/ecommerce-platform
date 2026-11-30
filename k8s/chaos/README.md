@@ -1,6 +1,6 @@
 # Chaos Engineering — Chaos Mesh
 
-> Back to [README](../../README.md). Scaling-doc reference: §5.2.
+> Back to [README](../../README.md).
 
 We use [Chaos Mesh](https://chaos-mesh.org) for fault injection. Manifests in this directory are starter experiments — verify each in staging before promoting to production.
 

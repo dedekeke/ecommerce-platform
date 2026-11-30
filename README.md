@@ -179,7 +179,7 @@ All services use virtual threads for improved concurrency on I/O-bound operation
 
 ### Scheduled Tasks
 - Cart cleanup: Daily at 2 AM
-- Expired reservations: Every 15 minutes
+- Expired reservations: Every 5 minutes
 - Abandoned orders: Daily at 4 AM
 - Sales reports: Daily at 1 AM
 
