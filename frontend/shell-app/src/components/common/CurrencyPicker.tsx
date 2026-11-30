@@ -8,7 +8,7 @@ const SUPPORTED_CURRENCIES: Currency[] = ['USD', 'EUR', 'GBP', 'JPY', 'VND', 'CA
 /**
  * Header dropdown that lets the user pick a display currency. The value
  * persists via {@link useUserPreferencesStore} (localStorage-backed). MFEs
- * subscribe via {@code selectCurrency} to re-render prices on change (§3.5).
+ * subscribe via {@code selectCurrency} to re-render prices on change.
  */
 export const CurrencyPicker = () => {
   const currency = useUserPreferencesStore(selectCurrency)

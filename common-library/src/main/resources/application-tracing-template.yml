@@ -29,7 +29,7 @@ management:
     enabled: true
     sampling:
       # Env-driven: defaults to 100% for dev; prod profiles lower it to 0.1 (10%)
-      # via TRACING_SAMPLING_PROBABILITY_PROD. See docs/TRACING_SETUP.md.
+      # via TRACING_SAMPLING_PROBABILITY_PROD.
       probability: ${TRACING_SAMPLING_PROBABILITY:1.0}
 
   # Zipkin Configuration

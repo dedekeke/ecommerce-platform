@@ -14,7 +14,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
- * Static FX-rate row keyed by ISO 4217 code (§3.5).
+ * Static FX-rate row keyed by ISO 4217 code.
  *
  * <p>{@code rateToUsd} is the multiplier from USD to this currency:
  * {@code amount_in_currency = amount_in_usd * rateToUsd}.</p>

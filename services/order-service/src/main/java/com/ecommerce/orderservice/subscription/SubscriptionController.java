@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 /**
- * REST API for §3.6 subscription / recurring orders.
+ * REST API for subscription / recurring orders.
  *
  * <p>Endpoints:
  * <ul>
@@ -29,7 +29,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/subscriptions")
 @RequiredArgsConstructor
-@Tag(name = "Subscriptions", description = "Recurring order subscriptions (§3.6)")
+@Tag(name = "Subscriptions", description = "Recurring order subscriptions")
 public class SubscriptionController {
 
     private final SubscriptionService subscriptionService;

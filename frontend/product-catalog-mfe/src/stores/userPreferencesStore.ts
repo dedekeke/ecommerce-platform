@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 
 // Mirrors shell-app's userPreferencesStore — only the currency slice is
-// surfaced because that's all this MFE needs (§3.5). Federated zustand
+// surfaced because that's all this MFE needs. Federated zustand
 // share-scope resolves both to the same singleton at runtime; this mirror
 // kicks in only when the MFE runs standalone in dev.
 export type Currency = 'USD' | 'EUR' | 'GBP' | 'JPY' | 'VND' | 'CAD'

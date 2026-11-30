@@ -5,8 +5,7 @@ package com.ecommerce.common.featureflag;
  *
  * <p>Backed by environment variables today (see {@link EnvVarFeatureFlags}).
  * The interface is intentionally kept tiny so we can swap to Unleash, LaunchDarkly,
- * or another provider without touching call-sites — see {@code docs/FEATURE_FLAGS.md}
- * for the migration plan.
+ * or another provider without touching call-sites.
  *
  * <p><strong>Naming convention.</strong> Flag names are {@code UPPER_SNAKE_CASE}.
  * Backend env var: {@code FEATURE_FLAG_<NAME>=true|false}.

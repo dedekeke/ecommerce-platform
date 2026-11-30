@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Objects;
 
 /**
- * Multi-currency conversion service (§3.5).
+ * Multi-currency conversion service.
  *
  * <p>USD is the canonical base; every rate is stored as
  * {@code rateToUsd = unitsOfCurrencyPerOneUsd}. To convert {@code amount}

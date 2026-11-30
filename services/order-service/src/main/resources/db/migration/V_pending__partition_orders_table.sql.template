@@ -10,8 +10,7 @@
 -- table is a one-shot, downtime-bearing change that MUST be planned by a
 -- DBA, not auto-applied on app startup.
 --
--- Partitioning is the §1.2 scale lever for orders: see docs/PARTITIONING.md
--- for the rationale and the 50M-row trigger we use to decide WHEN to
+-- Partitioning is the scale lever for orders; the 50M-row trigger decides WHEN to
 -- promote this template. Until that threshold, Flyway V4 archival is the
 -- sole hot-table-trim mechanism.
 --

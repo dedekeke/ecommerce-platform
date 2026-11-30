@@ -12,7 +12,7 @@ import java.time.Instant;
 import java.util.List;
 
 /**
- * Event published when an abandoned cart is detected (§3.10).
+ * Event published when an abandoned cart is detected.
  *
  * <p>Topic: {@code cart.abandoned}. The {@code cartId} is used as the Kafka
  * partition key so all events for the same cart land in the same partition,

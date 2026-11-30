@@ -96,7 +96,7 @@ public class ProductSearchService {
     /**
      * Index a product. Populates both {@code nameAutocomplete} (legacy
      * edge-ngram autocomplete) and {@code nameSuggest} (search_as_you_type
-     * field used by the new {@code /api/search/suggest} endpoint, §3.11).
+     * field used by the new {@code /api/search/suggest} endpoint).
      */
     public ProductDocument indexProduct(ProductDocument product) {
         log.info("Indexing product: {}", product.getId());

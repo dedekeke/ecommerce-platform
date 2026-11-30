@@ -27,7 +27,7 @@ import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
- * Orchestrator for the long-running Returns / RMA saga (§3.8).
+ * Orchestrator for the long-running Returns / RMA saga.
  *
  * <p>Unlike {@code RefundOrchestrator}, this saga has a real-world
  * pause: between {@link ReturnStatus#AWAITING_SHIPMENT} and

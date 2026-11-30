@@ -237,6 +237,22 @@ See [scripts/README.md](../scripts/README.md) for detailed script documentation.
 4. **Run Tests**: `mvn test` to run unit tests
 5. **Read Documentation**: Check [docs/](./) for detailed guides
 
+## Local Credentials (`personal` profile)
+
+Each service ships an `application-personal.yml.example` (media-service: `.properties.example`) under `src/main/resources/`. Copy it without the `.example` suffix and fill in local credentials — the copies are gitignored:
+
+```bash
+for f in services/*/src/main/resources/application-personal.yml.example; do cp "$f" "${f%.example}"; done
+cp services/media-service/src/main/resources/application-personal.properties.example \
+   services/media-service/src/main/resources/application-personal.properties
+```
+
+`scripts/run-all-services.sh` activates `personal` alongside `local`. For a single service: `SPRING_PROFILES_ACTIVE=personal mvn -pl services/product-service spring-boot:run`.
+
+## Local Email (MailHog)
+
+`docker-compose up -d mailhog` captures notification-service emails: SMTP on `localhost:1025`, web UI at <http://localhost:8025>.
+
 ## Service Port Reference
 
 | Service | HTTP | gRPC |

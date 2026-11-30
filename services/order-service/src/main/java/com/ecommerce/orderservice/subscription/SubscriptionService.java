@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 /**
- * Subscription / recurring-order service (§3.6).
+ * Subscription / recurring-order service.
  *
  * <p>Owns CRUD + state transitions for {@link Subscription} entities. The
  * actual order creation is delegated to {@link SubscriptionScheduler}; this

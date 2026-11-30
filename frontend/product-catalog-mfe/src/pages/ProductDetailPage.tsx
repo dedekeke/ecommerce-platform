@@ -49,7 +49,7 @@ export default function ProductDetailPage({
   const [quantity, setQuantity] = useState(1)
   const [selectedImageIndex, setSelectedImageIndex] = useState(0)
 
-  // §4.6 — Recommendations are gated behind a feature flag while we polish
+  // Recommendations are gated behind a feature flag while we polish
   // the cold-start experience. When the flag is off we don't render the
   // section AND we don't fire the network request — the latter avoids
   // the discarded-response noise on every product detail page view.

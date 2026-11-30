@@ -7,7 +7,7 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDate;
 
 /**
- * Deterministic stub of the Stripe tokenization API for §3.9.
+ * Deterministic stub of the Stripe tokenization API.
  *
  * <p>The mock derives display fields from the token so tests and dev users
  * get stable, predictable data:

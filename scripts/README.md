@@ -637,8 +637,6 @@ Instead of using scripts, you can run services directly from IntelliJ IDEA:
 2. Create run configurations for each service
 3. Use compound run configuration to start multiple services
 
-See [IDEA_RUN_CONFIGURATIONS.md](../docs/IDEA_RUN_CONFIGURATIONS.md) for detailed instructions.
-
 ### VS Code
 
 1. Install "Spring Boot Extension Pack"

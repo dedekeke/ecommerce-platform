@@ -1,6 +1,5 @@
 # =============================================================================
 # Optimized Dockerfile for API Gateway
-# Following dockerfile-checklist.md best practices
 #
 # Build context MUST be the repository root (see docker-compose.yml).
 # =============================================================================

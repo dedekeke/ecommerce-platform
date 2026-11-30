@@ -8,7 +8,7 @@
 #
 # CONNECTION-BUDGET GUARD: maxReplicaCount 8 REQUIRES PR #103. The 8-replica ceiling
 # is only safe with the right-sized Hikari pools + pinned Postgres max_connections
-# from PR #103 (docs/db-connection-budget.md: DB_POOL_SIZE 12 x 8 = 96 conns under a
+# from PR #103 (DB_POOL_SIZE 12 x 8 = 96 conns under a
 # 200-conn ceiling). order-service on `develop` still hardcodes maximum-pool-size 20,
 # so at 8 replicas without #103 this opens 8 x 20 = 160 connections against a shared
 # PostgreSQL with no ceiling. The commit that set this to 8 is isolated and labelled

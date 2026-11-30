@@ -25,7 +25,7 @@ import static org.mockito.Mockito.when;
 /**
  * Unit tests for {@link LoyaltyService}.
  *
- * <p>Tier seeds (§3.7):
+ * <p>Tier seeds:
  * <ul>
  *   <li>BRONZE  ≥ $0     → 0%</li>
  *   <li>SILVER  ≥ $500   → 5%</li>

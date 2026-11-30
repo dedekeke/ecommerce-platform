@@ -19,8 +19,7 @@ api-gateway:
   #   kubectl cluster-info dump | grep -m1 -- --cluster-cidr   # pod-network CIDR
   # NOTE: the ClusterIP+NetworkPolicy safety assumes the CNI ENFORCES
   # NetworkPolicy (Calico/Cilium/cloud dataplane — plain Flannel does NOT). On a
-  # non-enforcing CNI you MUST narrow to the exact ingress pod CIDR. See
-  # docs/SECURITY.md → "Trusted proxy configuration (deploy checklist)".
+  # non-enforcing CNI you MUST narrow to the exact ingress pod CIDR.
   config:
     GATEWAY_TRUSTED_PROXIES: "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
   hpa:

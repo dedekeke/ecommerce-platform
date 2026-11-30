@@ -15,7 +15,7 @@ import org.springframework.aot.hint.RuntimeHintsRegistrar;
 import org.springframework.aot.hint.TypeReference;
 
 /**
- * §2.5 Reflection / serialization hints for GraalVM native image builds.
+ * Reflection / serialization hints for GraalVM native image builds.
  *
  * <p>Spring AOT can statically discover most beans, but Jackson reflective
  * serialization and Spring Cloud Gateway route metadata need explicit hints

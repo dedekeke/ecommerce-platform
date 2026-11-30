@@ -9,7 +9,7 @@ declare module '@mui/material/styles' {
   }
 }
 
-// Design tokens from docs/frontend-design-brief.md
+// Design tokens
 export const designTokens = {
   colors: {
     primary: '#0A0A0A',

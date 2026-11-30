@@ -16,7 +16,7 @@ import java.util.Map;
 
 /**
  * Guarded admin endpoint for the {@code brand}/{@code rating} index backfill
- * (§3.12 follow-up).
+ * (follow-up).
  *
  * <p>Two independent guards, defence-in-depth:
  * <ul>

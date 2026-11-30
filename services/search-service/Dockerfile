@@ -1,6 +1,5 @@
 # =============================================================================
 # Optimized Dockerfile for Search Service
-# Following dockerfile-checklist.md best practices
 # =============================================================================
 
 ARG JAVA_VERSION=21

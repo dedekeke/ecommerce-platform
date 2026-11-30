@@ -8,8 +8,8 @@
 #     driving one Deployment).
 #
 # Targets 70% CPU. cart-service / user-service are capped at maxReplicas 2 to stay
-# inside the shared-PostgreSQL connection budget (docs/db-connection-budget.md:
-# co-tenant ceilings user=2, cart=2). Raising these caps requires bumping
+# inside the shared-PostgreSQL connection budget
+# (co-tenant ceilings user=2, cart=2). Raising these caps requires bumping
 # DB_POOL_SIZE math and POSTGRES_MAX_CONNECTIONS in lockstep.
 ---
 apiVersion: autoscaling/v2

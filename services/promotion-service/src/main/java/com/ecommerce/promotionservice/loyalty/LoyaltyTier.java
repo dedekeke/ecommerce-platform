@@ -20,7 +20,7 @@ import lombok.Setter;
 import java.math.BigDecimal;
 
 /**
- * Loyalty tier (§3.7). Tiers are ordered by {@code minSpend}; a customer is
+ * Loyalty tier. Tiers are ordered by {@code minSpend}; a customer is
  * placed into the highest tier whose {@code minSpend} they have reached.
  */
 @Entity

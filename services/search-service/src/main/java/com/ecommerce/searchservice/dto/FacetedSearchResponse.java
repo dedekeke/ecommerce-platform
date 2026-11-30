@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Response shape for {@code GET /api/search} (§3.12).
+ * Response shape for {@code GET /api/search}.
  *
  * <p>Maps cleanly to the brief's example JSON: a list of products plus a
  * {@code totalElements} count and a {@code facets} map keyed by facet name

@@ -1,6 +1,5 @@
 # =============================================================================
 # Optimized Dockerfile for Config Server
-# Following dockerfile-checklist.md best practices
 #
 # Build context MUST be the repository root (see docker-compose.yml).
 # =============================================================================

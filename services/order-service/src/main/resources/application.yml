@@ -11,7 +11,7 @@ spring:
     password: ${POSTGRES_PASSWORD}
     driver-class-name: org.postgresql.Driver
     hikari:
-      # Env-overridable pool (docs/db-connection-budget.md); tune without rebuild.
+      # Env-overridable pool; tune without rebuild.
       # Largest pool: OrderCreationSaga is @Transactional and holds this connection
       # across synchronous gRPC/REST calls to cart/promotion/payment/inventory plus a
       # Kafka publish, so a connection is pinned for the whole saga duration.
@@ -44,7 +44,7 @@ spring:
 
   kafka:
     bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS}
-    # Producer tuning rationale (applied 2026-04-30, see SCALING_AND_IMPROVEMENTS.md §2.6):
+    # Producer tuning rationale:
     #   - acks=all + enable.idempotence=true: exactly-once delivery semantics; required
     #     for the transactional outbox so a retry never produces a duplicate event.
     #   - compression-type=zstd: ~60–70% size reduction on JSON payloads, cheaper than
@@ -199,22 +199,21 @@ order:
     cleanup-old-orders-cron: "0 0 3 * * ?"
     daily-sales-report-cron: "0 0 1 * * ?"
     abandoned-hours-threshold: 24
-  # See docs/PARTITIONING.md — archival is the §1.2 hot-table-trim mechanism
-  # until row count crosses the 50M partitioning trigger.
+  # Archival trims the hot orders table until row count crosses the 50M partitioning trigger.
   archival:
     enabled: ${ORDER_ARCHIVAL_ENABLED:true}
     cron: ${ORDER_ARCHIVAL_CRON:0 0 4 * * ?}
     cutoff-days: ${ORDER_ARCHIVAL_CUTOFF_DAYS:365}
     batch-size: ${ORDER_ARCHIVAL_BATCH_SIZE:1000}
 
-# §3.6 Subscription / recurring orders
+# Subscription / recurring orders
 subscription:
   scheduler-enabled: ${SUBSCRIPTION_SCHEDULER_ENABLED:true}
   scheduler-poll-ms: ${SUBSCRIPTION_SCHEDULER_POLL_MS:60000}
   # Last-resort unit price when product-service is unreachable at fire time.
   fallback-price: ${SUBSCRIPTION_FALLBACK_PRICE:0.01}
 
-# §3.8 Refund saga async executor (bounded pool — do NOT rely on
+# Refund saga async executor (bounded pool — do NOT rely on
 # SimpleAsyncTaskExecutor which spawns an unbounded thread per task).
 refund:
   executor:

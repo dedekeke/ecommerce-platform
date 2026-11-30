@@ -40,7 +40,7 @@ if (import.meta.env.DEV && (globalThis as Record<string, unknown>)['Zone']) {
   console.warn(
     '[shell] Zone.js detected before React mount. ' +
     'Ensure zone.js is NOT imported in the shell bundle — ' +
-    'it should only load inside the Angular MFE bundles (see docs/zonejs-react-scheduler-analysis.md).'
+    'it should only load inside the Angular MFE bundles.'
   )
 }
 

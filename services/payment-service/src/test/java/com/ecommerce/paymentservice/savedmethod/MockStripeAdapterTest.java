@@ -9,7 +9,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * Unit tests for the deterministic mock Stripe adapter (§3.9).
+ * Unit tests for the deterministic mock Stripe adapter.
  */
 @DisplayName("MockStripeAdapter")
 class MockStripeAdapterTest {

@@ -27,7 +27,7 @@ import static org.mockito.Mockito.when;
 
 /**
  * Tests for the email denormalisation added to {@link CartService} so that
- * the abandoned-cart scanner has a recipient (§3.10 follow-up).
+ * the abandoned-cart scanner has a recipient (follow-up).
  */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("CartService email resolution")

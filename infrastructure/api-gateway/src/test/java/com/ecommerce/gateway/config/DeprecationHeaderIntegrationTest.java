@@ -19,8 +19,7 @@ import org.springframework.test.web.reactive.server.WebTestClient;
 import java.io.IOException;
 
 /**
- * Integration test for the API versioning deprecation contract
- * (docs/API_VERSIONING.md).
+ * Integration test for the API versioning deprecation contract.
  *
  * <p>Boots the gateway (security disabled, no Eureka) and drives real HTTP
  * through it via {@link WebTestClient}. Routes are overridden by

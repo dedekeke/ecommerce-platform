@@ -197,8 +197,6 @@ All inter-service calls are protected by:
 3. **Bulkhead**: Limits concurrent calls to prevent resource exhaustion
 4. **Time Limiter**: Enforces timeouts on slow operations
 
-See [RESILIENCE_PATTERNS.md](RESILIENCE_PATTERNS.md) for configuration details.
-
 ## Security Architecture
 
 ```
@@ -236,8 +234,6 @@ Key metrics:
 - JVM metrics (memory, GC, threads)
 - Virtual thread statistics
 
-See [TRACING_SETUP.md](TRACING_SETUP.md) for tracing configuration.
-
 ## Deployment Architecture
 
 ### Local Development
@@ -271,10 +267,23 @@ See [TRACING_SETUP.md](TRACING_SETUP.md) for tracing configuration.
 
 9. **Virtual threads for I/O**: Database, HTTP/gRPC, Kafka and Redis calls run on virtual threads. Guidelines: put CPU-bound work on a dedicated platform-thread pool, and prefer `ReentrantLock` over `synchronized` to avoid carrier-thread pinning.
 
+## Patterns in this Codebase
+
+- **Sagas**: Order creation and refunds are orchestrated sagas in order-service (`saga/`) with compensating actions; Returns/RMA (`saga/rma/`) pauses between operator checkpoints (`requestReturn` → `markReceived` → `inspect`) and delegates the refund to `RefundOrchestrator`. Search de-boost/re-boost on stock changes is choreographed over Kafka.
+- **Transactional outbox**: order-, payment- and inventory-service write events to an outbox table in the same DB transaction; a poller relays them to Kafka. Consumers dedupe on the outbox event id, because duplicate delivery is the expected failure mode.
+- **Caching**: Redis cache-aside via Spring Cache (product, user, promotion), with explicit eviction on writes.
+- **Resilience**: Resilience4j circuit breaker, retry, bulkhead and time limiter around inter-service calls (e.g. cart → product fails fast with 503 + `Retry-After`; 4xx never trips the breaker).
+- **Scheduled jobs**: `@Scheduled` cron jobs (cart cleanup, expired reservations, abandoned orders, order archival, reports) with metrics; multi-replica safety (ShedLock) is pending in #112.
+- **API versioning**: the gateway serves `/api/v1/**` and legacy unversioned `/api/**`; unversioned responses carry `Deprecation: true` and a `Sunset` header.
+- **GraphQL BFF**: `/graphql` on the gateway aggregates catalog, product detail and recommendations into one round trip.
+- **Real-time inventory**: `GET /api/inventory/stream` (Server-Sent Events, optional `productIds` filter) pushes `stock-update` events to the browser.
+- **Recommendations**: a streaming co-occurrence matrix in MongoDB, updated from `order.created`; idempotent via an orderId-keyed ledger.
+- **Feature flags**: env-var backed (`FEATURE_FLAG_<NAME>`, plus percentage rollouts) in common-library; move to Unleash once ~10 flags are active.
+- **Connection budget**: for each shared DB, `sum(pool size × max replicas) + ~10 admin reserve ≤ max_connections`. HPA/KEDA replica caps and `DB_POOL_SIZE` are sized to that, and `POSTGRES_MAX_CONNECTIONS` / `MYSQL_MAX_CONNECTIONS` must change in lockstep.
+- **Orders growth**: a nightly archival job moves old orders to `orders_archive`; range partitioning (`V_pending__partition_orders_table.sql.template`) is applied manually once `orders` passes ~50M rows.
+
 ## Related Documentation
 
-- [VIRTUAL_THREADS.md](VIRTUAL_THREADS.md) - Virtual threads implementation
-- [RESILIENCE_PATTERNS.md](RESILIENCE_PATTERNS.md) - Circuit breakers and retry
-- [CACHING_STRATEGY.md](CACHING_STRATEGY.md) - Redis caching patterns
 - [SECURITY.md](SECURITY.md) - Security architecture
-- [INTEGRATION_PATTERNS.md](INTEGRATION_PATTERNS.md) - Service integration
+- [DEPLOYMENT.md](DEPLOYMENT.md) - Deployment guide
+- [ROADMAP.md](ROADMAP.md) - Status and open work

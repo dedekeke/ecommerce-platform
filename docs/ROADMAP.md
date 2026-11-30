@@ -17,8 +17,7 @@ DB connection budget, KEDA/HPA autoscaling, and a cross-MFE toast system.
 Deployment steps and known infra gaps are in [DEPLOYMENT.md](DEPLOYMENT.md).
 
 Architecture rationale (gRPC vs REST, virtual threads, database choices, MFE
-split) lives in [ARCHITECTURE.md](ARCHITECTURE.md); the longer-term scaling
-roadmap in [SCALING_AND_IMPROVEMENTS.md](SCALING_AND_IMPROVEMENTS.md).
+split) lives in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## Open PRs
 
@@ -47,7 +46,7 @@ roadmap in [SCALING_AND_IMPROVEMENTS.md](SCALING_AND_IMPROVEMENTS.md).
 - [ ] order-service opaque-id enumeration: normalize 403→404 for non-admin callers on `GET /orders/number/{n}` and `GET /returns/{rmaId}`.
 - [ ] product-service internal-caller scopes for legitimate service-to-service stock PATCHes now that #114 requires `SCOPE_admin`.
 - [ ] Add `NVD_API_KEY` repo secret so the OWASP dependency-check CVSS≥7 gate in `quality.yml` actually runs; triage CVEs.
-- [ ] Re-run OWASP ZAP baseline against staging with `SECURITY_ENABLED=true` ([SECURITY_SCAN.md](SECURITY_SCAN.md)).
+- [ ] Re-run OWASP ZAP baseline against staging with `SECURITY_ENABLED=true` (`scripts/security-scan.sh`).
 - [ ] Configure Kafka broker ACLs so only order/payment services can write `order.created`, `payment.completed`, `order.shipped`.
 - [ ] Dev Redis runs without a password (`docker-compose.yml`); gateway logs `org.springframework.security` at DEBUG — lower in prod profile.
 
@@ -56,7 +55,7 @@ roadmap in [SCALING_AND_IMPROVEMENTS.md](SCALING_AND_IMPROVEMENTS.md).
 - [ ] `GATEWAY_TRUSTED_PROXIES` missing from `production.env.example`.
 - [ ] Infra drift: ESO secrets / certificate / quotas hardcode `namespace: ecommerce` vs workloads in `ecommerce-staging`/`ecommerce-prod` ([DEPLOYMENT.md](DEPLOYMENT.md)).
 - [ ] Infra SPOFs: single Zipkin + single-node Elasticsearch in prod compose.
-- [ ] Connection budget: add a rolling-deploy surge term ([db-connection-budget.md](db-connection-budget.md)).
+- [ ] Connection budget: add a rolling-deploy surge term.
 
 ### Build
 - [ ] Service-tier Dockerfiles are not hermetic: 10 service Dockerfiles miss `common-logging` — apply the #97/#98 pattern, then flip the #117 drift guard to enforce.
@@ -73,9 +72,9 @@ roadmap in [SCALING_AND_IMPROVEMENTS.md](SCALING_AND_IMPROVEMENTS.md).
 
 ### Later / optional
 - Partial (line-level) refunds, audit trail, SSR/SEO storefront, reporting/reconciliation dashboard, i18n completeness.
-- Scaling items from [SCALING_AND_IMPROVEMENTS.md](SCALING_AND_IMPROVEMENTS.md): StructuredTaskScope fan-out, Debezium CDC outbox, SLOs/error budgets, read replicas, CDN.
-- Migrate feature flags to Unleash once active flags exceed ~10 ([FEATURE_FLAGS.md](FEATURE_FLAGS.md)).
-- Frontend polish (dark mode, reduced motion, micro-interactions) per [frontend-design-brief.md](frontend-design-brief.md).
+- Scaling: StructuredTaskScope fan-out, Debezium CDC outbox, SLOs/error budgets, read replicas, CDN.
+- Migrate feature flags to Unleash once active flags exceed ~10.
+- Frontend polish (dark mode, reduced motion, micro-interactions).
 
 ## Performance targets
 

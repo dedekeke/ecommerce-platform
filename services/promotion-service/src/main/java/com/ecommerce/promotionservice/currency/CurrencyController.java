@@ -9,13 +9,13 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 /**
- * Currency-rate and conversion endpoints (§3.5).
+ * Currency-rate and conversion endpoints.
  */
 @Slf4j
 @RestController
 @RequestMapping("/api/currency")
 @RequiredArgsConstructor
-@Tag(name = "Currency", description = "Multi-currency rates and conversion (§3.5)")
+@Tag(name = "Currency", description = "Multi-currency rates and conversion")
 public class CurrencyController {
 
     private final CurrencyService currencyService;

@@ -61,7 +61,7 @@ function reducer(state: RatesState, action: RatesAction): RatesState {
 /**
  * Fetches the static FX rate map from {@code /api/currency/rates} on first
  * mount and exposes a {@link RateMap}. The map is cached at module level so
- * multiple consumers do not duplicate the HTTP request (§3.5).
+ * multiple consumers do not duplicate the HTTP request.
  *
  * Exposed for tests via {@link __resetCurrencyRatesCache}.
  */

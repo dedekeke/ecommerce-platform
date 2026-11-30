@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Search-as-you-type service (§3.11).
+ * Search-as-you-type service.
  *
  * <p>Builds a {@code multi_match} query of type
  * {@link TextQueryType#BoolPrefix} that targets the {@code nameSuggest} field
@@ -49,7 +49,7 @@ public class SuggestService {
     static final String CACHE_KEY_PREFIX = "search-service:suggest:";
 
     /**
-     * Feature-flag name (§4.6) gating the suggest endpoint. Default is
+     * Feature-flag name gating the suggest endpoint. Default is
      * {@code false} so callers don't get typeahead unless the flag is on
      * for their environment.
      */
@@ -92,7 +92,7 @@ public class SuggestService {
      * @return suggestions ranked by ES score
      */
     public List<SuggestResponse> suggest(String query, int limit) {
-        // Feature-flagged (§4.6). When the flag is off (the default), the
+        // Feature-flagged. When the flag is off (the default), the
         // endpoint behaves as if no products matched — the controller still
         // returns 200 with an empty list, so clients don't need to handle a
         // separate disabled state. Flip FEATURE_FLAG_SEARCH_TYPEAHEAD=true

@@ -12,8 +12,7 @@ This document provides comprehensive documentation for all API endpoints across 
 - **Gateway**: `http://localhost:8080`
 - **Swagger UI**: `http://localhost:8080/swagger-ui.html`
 - **GraphQL BFF**: `POST http://localhost:8080/graphql` — single-round-trip
-  aggregation for the MFEs. See [`GRAPHQL_BFF.md`](./GRAPHQL_BFF.md) for the
-  schema, sample queries, DataLoader behaviour and auth surface. GraphiQL
+  aggregation for the MFEs (schema under the gateway's `src/main/resources/graphql/`). GraphiQL
   is exposed at `http://localhost:8080/graphiql` outside production.
 
 ### Authentication

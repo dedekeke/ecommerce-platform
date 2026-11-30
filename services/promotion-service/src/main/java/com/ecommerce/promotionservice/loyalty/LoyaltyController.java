@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Loyalty endpoints (§3.7). The checkout flow calls this to apply tier
+ * Loyalty endpoints. The checkout flow calls this to apply tier
  * discounts when computing the cart total.
  */
 @RestController

@@ -15,7 +15,7 @@ spring:
     password: ${POSTGRES_PASSWORD}
     driver-class-name: org.postgresql.Driver
     hikari:
-      # Env-overridable pool (docs/db-connection-budget.md); tune without rebuild.
+      # Env-overridable pool; tune without rebuild.
       maximum-pool-size: ${DB_POOL_SIZE:5}
       minimum-idle: ${DB_POOL_MIN_IDLE:2}
       connection-timeout: 3000

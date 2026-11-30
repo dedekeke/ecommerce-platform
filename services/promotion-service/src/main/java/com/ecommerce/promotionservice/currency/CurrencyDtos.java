@@ -8,7 +8,7 @@ import java.math.BigDecimal;
 import java.util.Map;
 
 /**
- * Request and response payloads for the currency endpoints (§3.5).
+ * Request and response payloads for the currency endpoints.
  */
 public final class CurrencyDtos {
 

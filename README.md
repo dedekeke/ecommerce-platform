@@ -163,7 +163,7 @@ ecommerce-platform/
 ## Key Patterns & Features
 
 ### Virtual Threads (Java 21)
-All services use virtual threads for improved concurrency on I/O-bound operations. See [docs/VIRTUAL_THREADS.md](docs/VIRTUAL_THREADS.md) for details.
+All services use virtual threads for improved concurrency on I/O-bound operations.
 
 ### Resilience Patterns
 - **Circuit Breaker**: Prevents cascade failures
@@ -171,15 +171,11 @@ All services use virtual threads for improved concurrency on I/O-bound operation
 - **Bulkhead**: Limits concurrent calls
 - **Time Limiter**: Enforces timeouts
 
-See [docs/RESILIENCE_PATTERNS.md](docs/RESILIENCE_PATTERNS.md) for configuration details.
-
 ### Caching Strategy
 - Product catalog: 1-hour TTL
 - Active promotions: 30-minute TTL
 - User profiles: 15-minute TTL
 - Cache warming on startup
-
-See [docs/CACHING_STRATEGY.md](docs/CACHING_STRATEGY.md) for implementation details.
 
 ### Scheduled Tasks
 - Cart cleanup: Daily at 2 AM
@@ -187,83 +183,22 @@ See [docs/CACHING_STRATEGY.md](docs/CACHING_STRATEGY.md) for implementation deta
 - Abandoned orders: Daily at 4 AM
 - Sales reports: Daily at 1 AM
 
-See [docs/SCHEDULED_TASKS.md](docs/SCHEDULED_TASKS.md) for the complete list.
+## Documentation
 
-## Documentation Map
-
-All docs live in [`docs/`](docs/) (component READMEs stay next to their code). Organized by audience.
-
-### Getting Started
 | Doc | Description |
 |-----|-------------|
-| [docs/QUICKSTART.md](docs/QUICKSTART.md) | Five-minute clone-to-running setup |
-| [docs/ONBOARDING.md](docs/ONBOARDING.md) | 1–2 hour onboarding flow for new engineers |
-| [docs/LOCAL_DEV_PROFILE.md](docs/LOCAL_DEV_PROFILE.md) | Per-service `personal` profile setup |
-| [docs/IDEA_RUN_CONFIGURATIONS.md](docs/IDEA_RUN_CONFIGURATIONS.md) | IntelliJ IDEA run configurations |
-| [docs/AUTH0_SETUP.md](docs/AUTH0_SETUP.md) | Configure Auth0 tenant and apps |
+| [docs/QUICKSTART.md](docs/QUICKSTART.md) | Clone-to-running local setup |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Services, communication, key decisions and patterns |
+| [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) | REST/GraphQL API reference (also at `/swagger-ui.html`) |
+| [docs/AUTH0_SETUP.md](docs/AUTH0_SETUP.md) | Configure the Auth0 tenant and apps |
+| [docs/SECURITY.md](docs/SECURITY.md) | Auth, headers, rate limits, trusted proxies |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Deploying with compose / k8s / Helm, known infra gaps |
+| [docs/OPERATIONS_RUNBOOK.md](docs/OPERATIONS_RUNBOOK.md) | On-call playbook (linked from Prometheus alerts) |
+| [docs/BACKUP_AND_DR.md](docs/BACKUP_AND_DR.md) | Backup, restore and DR runbooks |
+| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Common issues and fixes |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Current status, open work, performance targets |
 
-### Architecture & Patterns
-| Doc | Description |
-|-----|-------------|
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | System architecture overview and key decisions |
-| [docs/INTEGRATION_PATTERNS.md](docs/INTEGRATION_PATTERNS.md) | Service-to-service patterns and contracts |
-| [docs/SAGA_PATTERNS.md](docs/SAGA_PATTERNS.md) | Order/refund saga orchestration |
-| [docs/RMA_SAGA.md](docs/RMA_SAGA.md) | Returns / RMA saga |
-| [docs/OUTBOX_PATTERN.md](docs/OUTBOX_PATTERN.md) | Transactional outbox |
-| [docs/GRAPHQL_BFF.md](docs/GRAPHQL_BFF.md) | GraphQL BFF in the gateway |
-| [docs/REALTIME_INVENTORY.md](docs/REALTIME_INVENTORY.md) | Inventory SSE stream |
-| [docs/RECOMMENDATIONS.md](docs/RECOMMENDATIONS.md) | Co-occurrence recommendations |
-| [docs/VIRTUAL_THREADS.md](docs/VIRTUAL_THREADS.md) | Java 21 virtual threads usage |
-| [docs/RESILIENCE_PATTERNS.md](docs/RESILIENCE_PATTERNS.md) | Resilience4j circuit breakers, retry, bulkhead |
-| [docs/CACHING_STRATEGY.md](docs/CACHING_STRATEGY.md) | Redis caching layer and TTLs |
-| [docs/SCHEDULED_TASKS.md](docs/SCHEDULED_TASKS.md) | Cron jobs and batch processing |
-| [docs/TRACING_SETUP.md](docs/TRACING_SETUP.md) | Distributed tracing with Zipkin |
-| [docs/FEATURE_FLAGS.md](docs/FEATURE_FLAGS.md) | Feature flag setup |
-| [docs/SCALING_AND_IMPROVEMENTS.md](docs/SCALING_AND_IMPROVEMENTS.md) | Long-term scaling roadmap |
-
-### Data
-| Doc | Description |
-|-----|-------------|
-| [docs/DB_INDEX_AUDIT.md](docs/DB_INDEX_AUDIT.md) | Index rationale behind the perf-index migrations |
-| [docs/db-connection-budget.md](docs/db-connection-budget.md) | Hikari pool sizes vs DB `max_connections` |
-| [docs/PARTITIONING.md](docs/PARTITIONING.md) | Orders table partitioning strategy |
-
-### API & Frontend
-| Doc | Description |
-|-----|-------------|
-| [docs/API_DOCUMENTATION.md](docs/API_DOCUMENTATION.md) | REST API reference (also at `/swagger-ui.html`) |
-| [docs/API_VERSIONING.md](docs/API_VERSIONING.md) | API versioning and deprecation |
-| [docs/EMAIL_NOTIFICATIONS.md](docs/EMAIL_NOTIFICATIONS.md) | Notification flow and MailHog wiring |
-| [docs/MFE_INTEGRATION_TEST.md](docs/MFE_INTEGRATION_TEST.md) | Manual smoke test playbook for MFEs |
-| [docs/frontend-design-brief.md](docs/frontend-design-brief.md) | Design system, tokens, UI/UX guidelines |
-| [docs/zonejs-react-scheduler-analysis.md](docs/zonejs-react-scheduler-analysis.md) | Zone.js impact on React when Angular MFEs load |
-
-### Operations & Production
-| Doc | Description |
-|-----|-------------|
-| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | Deployment guide and known infra gaps |
-| [docs/OPERATIONS_RUNBOOK.md](docs/OPERATIONS_RUNBOOK.md) | On-call playbook: alerts, rollback, restart, DR |
-| [docs/BACKUP_AND_DR.md](docs/BACKUP_AND_DR.md) | RTO/RPO targets, restore runbooks per datastore |
-| [docs/CDN_DEPLOYMENT.md](docs/CDN_DEPLOYMENT.md) | CDN for frontend assets |
-| [docs/NATIVE_IMAGE.md](docs/NATIVE_IMAGE.md) | GraalVM native image PoC (api-gateway) |
-| [docs/dockerfile-checklist.md](docs/dockerfile-checklist.md) | Dockerfile conventions all services follow |
-| [docs/PERFORMANCE_TESTING.md](docs/PERFORMANCE_TESTING.md) | Load and performance test methodology |
-| [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md) | Common issues and fixes |
-
-### Security
-| Doc | Description |
-|-----|-------------|
-| [docs/SECURITY.md](docs/SECURITY.md) | Security architecture (auth, headers, rate limits) |
-| [docs/COMMON_LIBRARY_SECURITY.md](docs/COMMON_LIBRARY_SECURITY.md) | Using the shared common-library security config |
-| [docs/SECURITY_SCAN.md](docs/SECURITY_SCAN.md) | OWASP ZAP scan procedure |
-
-### Other
-| Doc | Description |
-|-----|-------------|
-| [scripts/README.md](scripts/README.md) | Development scripts reference |
-| [k8s/README.md](k8s/README.md) | Kubernetes manifests and Kustomize overlays |
-| [monitoring/README.md](monitoring/README.md) | Loki/Promtail/Grafana stack |
+Component READMEs live next to their code (`scripts/`, `k8s/`, `helm/`, `monitoring/`, `e2e/`, `integration-tests/`, `performance-tests/k6/`).
 
 ## Service Ports
 

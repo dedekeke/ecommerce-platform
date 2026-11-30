@@ -379,7 +379,6 @@ Examples:
 
 ## Documentation
 
-- [Integration Patterns](../docs/INTEGRATION_PATTERNS.md) - Detailed integration patterns and API contracts
 - [JMeter Guide](src/test/resources/jmeter/README.md) - JMeter load testing guide
 - [Architecture](../docs/ARCHITECTURE.md) - Overall system architecture
 

@@ -51,7 +51,6 @@ import java.time.ZoneOffset;
  *         JDBC, vs. N+1 in JPA.</li>
  * </ul>
  *
- * @see "docs/PARTITIONING.md — archival strategy and cutoff rationale"
  */
 @Component
 @Slf4j

@@ -14,7 +14,7 @@ import java.nio.charset.StandardCharsets;
 
 /**
  * Consumes {@code order.completed} events and accumulates lifetime spend
- * per user (§3.7).
+ * per user.
  *
  * <p><b>Idempotency.</b> The order-service transactional-outbox relay (PR#112)
  * delivers <em>at-least-once</em> with a stable per-event id in the

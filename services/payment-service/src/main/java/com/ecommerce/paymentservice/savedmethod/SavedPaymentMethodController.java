@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 /**
- * REST endpoints for §3.9 saved payment methods.
+ * REST endpoints for saved payment methods.
  *
  * <p>Authentication: every endpoint requires a JWT (resource-server). The
  * authenticated user's {@code sub} claim is the source of truth for
@@ -24,7 +24,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/payments/methods")
 @RequiredArgsConstructor
-@Tag(name = "Saved Payment Methods", description = "User payment-method vault (§3.9)")
+@Tag(name = "Saved Payment Methods", description = "User payment-method vault")
 public class SavedPaymentMethodController {
 
     private final SavedPaymentMethodService service;

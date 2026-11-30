@@ -11,7 +11,7 @@ const SUPPORTED_LANGUAGES: { code: Language; label: string }[] = [
 ]
 
 /**
- * §3.5 Header dropdown that lets the user pick the UI language.
+ * Header dropdown that lets the user pick the UI language.
  *
  * Updates two things in lockstep:
  *  1. {@code userPreferencesStore.language} — persisted via zustand-persist
