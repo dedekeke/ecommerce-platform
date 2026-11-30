@@ -32,7 +32,7 @@ export default defineConfig({
     target: 'esnext',
     minify: false,
     cssCodeSplit: false,
-    // §1.6 Asset hashing for long-lived CDN caching. Vite hashes by default;
+    // Asset hashing for long-lived CDN caching. Vite hashes by default;
     // explicit `[name].[hash]` patterns document the contract that nginx
     // (see infrastructure/cdn/nginx-static.conf) relies on for the
     // immutable Cache-Control header on /assets/*.

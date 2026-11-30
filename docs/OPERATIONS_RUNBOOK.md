@@ -34,6 +34,7 @@ Local equivalents in dev: Grafana `:3000`, Eureka `:8761`, Zipkin `:9411`, Prome
 | `RedisOOM` / `maxmemory_reached`   | Eviction policy missing, runaway TTL, memory leak    | `redis-cli INFO memory`; verify `maxmemory-policy=allkeys-lru`; flush scoped keys (§6)        | SRE             |
 | `DiskPressureDataNode` (>85%)      | Logs/snapshot growth, WAL retention                  | Check `df -h` on data nodes; rotate logs; trim WAL/snapshots; expand PVC                      | SRE             |
 | `CertExpiring` (<14 d)             | Cert-manager renewal failed                          | `kubectl describe certificate -n ecommerce-prod`; check ACME challenge                        | SRE             |
+| Outbox backlog: `outbox.unpublished.count` >100 for 5 m (WARN), >1000 or oldest row >5 m (PAGE) | Kafka down/slow, relay stuck, poison event | Check relay ERROR logs (`Outbox publish failed`); `SELECT id, event_type, aggregate_id, attempt_count, last_error, created_at FROM outbox_event WHERE published_at IS NULL AND attempt_count > 3 ORDER BY created_at LIMIT 50;` | Service owner   |
 | `5xxFromGateway`                   | Upstream service down or rate-limited                | Identify upstream from gateway logs; correlate with `ServiceDown`                             | Service owner   |
 
 ---

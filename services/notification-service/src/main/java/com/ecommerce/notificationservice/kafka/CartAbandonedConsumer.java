@@ -13,7 +13,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * Consumer for {@code cart.abandoned} events (§3.10).
+ * Consumer for {@code cart.abandoned} events.
  *
  * <p>Sends a "you left items in your cart" email using the
  * {@code CART_ABANDONED} template. Idempotency is enforced insert-first via

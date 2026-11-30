@@ -14,7 +14,7 @@ import org.hibernate.annotations.UpdateTimestamp;
 import java.time.LocalDateTime;
 
 /**
- * JPA entity for §3.6 subscription / recurring orders.
+ * JPA entity for subscription / recurring orders.
  *
  * <p>The {@code shippingAddressJson} column stores a serialized JSON snapshot
  * of the address rather than embedding columns — this keeps the schema simple

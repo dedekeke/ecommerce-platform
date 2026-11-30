@@ -12,7 +12,7 @@ spring:
 
   kafka:
     bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
-    # Producer tuning rationale (applied 2026-04-30, see SCALING_AND_IMPROVEMENTS.md §2.6):
+    # Producer tuning rationale:
     #   notification-service publishes admin-notified / stock-back saga events from
     #   StockAlertListener. Throughput is modest but the same batching + compression
     #   benefits apply: smaller broker footprint and idempotent retries.

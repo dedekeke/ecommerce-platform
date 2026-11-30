@@ -14,7 +14,7 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Integration test for the partial-returns mapping (§3.8) against embedded H2.
+ * Integration test for the partial-returns mapping against embedded H2.
  * Verifies the {@code Return} 1:N {@code ReturnLine} cascade persists, the
  * restocking fee column round-trips, and {@code approvedLinesTotal()} sums
  * only approved lines.

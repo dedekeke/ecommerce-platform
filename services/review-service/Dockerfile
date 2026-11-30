@@ -1,6 +1,5 @@
 # =============================================================================
 # Optimized Dockerfile for Review Service
-# Following dockerfile-checklist.md best practices
 # =============================================================================
 
 ARG JAVA_VERSION=21

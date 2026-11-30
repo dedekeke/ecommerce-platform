@@ -8,7 +8,7 @@ spring:
     password: ${DB_PASSWORD}
     driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
-      # Env-overridable pool (docs/db-connection-budget.md); tune without rebuild.
+      # Env-overridable pool; tune without rebuild.
       maximum-pool-size: ${DB_POOL_SIZE:5}
       minimum-idle: ${DB_POOL_MIN_IDLE:2}
       connection-timeout: 3000
@@ -69,7 +69,7 @@ spring:
 
   kafka:
     bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
-    # Producer tuning rationale (applied 2026-04-30, see SCALING_AND_IMPROVEMENTS.md §2.6):
+    # Producer tuning rationale:
     #   - acks=all + enable.idempotence=true: exactly-once delivery semantics.
     #   - compression-type=zstd: ~60–70% size reduction on JSON payloads.
     #   - batch-size=64KB + linger-ms=5: improves throughput under burst load.
@@ -157,7 +157,7 @@ user:
     connect-timeout-ms: ${USER_SERVICE_CONNECT_TIMEOUT_MS:2000}
     read-timeout-ms: ${USER_SERVICE_READ_TIMEOUT_MS:3000}
 
-# Multi-currency rate refresh (§3.5). The job is feature-flagged OFF by default
+# Multi-currency rate refresh. The job is feature-flagged OFF by default
 # (FEATURE_FLAG_CURRENCY_RATE_REFRESH); set the URL + flag to enable live refresh.
 currency:
   rate:

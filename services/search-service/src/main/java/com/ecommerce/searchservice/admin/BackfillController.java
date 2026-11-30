@@ -15,8 +15,7 @@ import java.io.IOException;
 import java.util.Map;
 
 /**
- * Guarded admin endpoint for the {@code brand}/{@code rating} index backfill
- * (§3.12 follow-up).
+ * Guarded admin endpoint for the {@code brand}/{@code rating} index backfill.
  *
  * <p>Two independent guards, defence-in-depth:
  * <ul>

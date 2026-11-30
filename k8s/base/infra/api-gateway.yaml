@@ -17,8 +17,8 @@ data:
   # i.e. an RFC1918 pod IP — hence the private ranges below are the sensible,
   # broadly-correct default across CNIs (Flannel 10.244/16, Calico 192.168/16,
   # GKE/EKS/AKS 10.x/172.x). MUST be verified and narrowed to THIS cluster's real
-  # ingress/pod-network CIDR per environment (see docs/SECURITY.md → "Trusted
-  # proxy configuration (deploy checklist)"). If left empty, XFF is ignored and
+  # ingress/pod-network CIDR per environment.
+  # If left empty, XFF is ignored and
   # every client is keyed on the ingress pod IP — breaking rate limiting and
   # locking out admin IP whitelisting.
   GATEWAY_TRUSTED_PROXIES: "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
@@ -53,7 +53,7 @@ spec:
                 name: api-gateway-config
             - secretRef:
                 name: ecommerce-secrets
-          # GC tuning (applied 2026-04-30, see docs/SCALING_AND_IMPROVEMENTS.md §2.4):
+          # GC tuning:
           # ZGC for the gateway — sub-millisecond GC pauses for the latency-critical path.
           env:
             - name: JAVA_TOOL_OPTIONS

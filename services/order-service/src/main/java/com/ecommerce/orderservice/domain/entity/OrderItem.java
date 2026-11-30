@@ -22,7 +22,7 @@ import java.math.BigDecimal;
 @AllArgsConstructor
 @Entity
 @Table(name = "order_items", indexes = {
-    // V2__Add_perf_indexes — see docs/DB_INDEX_AUDIT.md.
+    // V2__Add_perf_indexes
     // JPA does not auto-create indexes for FK columns; PostgreSQL also does
     // not auto-index FKs. Explicit index avoids sequential scans on the
     // common "load items for order N" path.

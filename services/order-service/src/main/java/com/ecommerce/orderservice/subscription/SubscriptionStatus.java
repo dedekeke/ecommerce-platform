@@ -1,7 +1,7 @@
 package com.ecommerce.orderservice.subscription;
 
 /**
- * Lifecycle states for a recurring subscription (§3.6).
+ * Lifecycle states for a recurring subscription.
  *
  * <ul>
  *   <li>{@link #ACTIVE} — eligible for the scheduler to fire when due.</li>

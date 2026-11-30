@@ -33,7 +33,7 @@ import java.util.Set;
     @Index(name = "idx_product_category", columnList = "category_id"),
     @Index(name = "idx_product_active", columnList = "active"),
     @Index(name = "idx_product_price", columnList = "price"),
-    // V3__Add_perf_indexes — see docs/DB_INDEX_AUDIT.md
+    // V3__Add_perf_indexes
     @Index(name = "idx_product_active_category", columnList = "active, category_id"),
     @Index(name = "idx_product_active_created",  columnList = "active, created_at")
 })

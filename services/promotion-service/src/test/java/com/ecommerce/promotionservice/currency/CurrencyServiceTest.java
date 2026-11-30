@@ -17,7 +17,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.when;
 
 /**
- * Unit tests for {@link CurrencyService} (§3.5).
+ * Unit tests for {@link CurrencyService}.
  */
 @ExtendWith(MockitoExtension.class)
 @DisplayName("CurrencyService")

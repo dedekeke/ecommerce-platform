@@ -11,7 +11,7 @@ spring:
     password: ${POSTGRES_PASSWORD}
     driver-class-name: org.postgresql.Driver
     hikari:
-      # Env-overridable pool (docs/db-connection-budget.md); tune without rebuild.
+      # Env-overridable pool; tune without rebuild.
       maximum-pool-size: ${DB_POOL_SIZE:5}
       minimum-idle: ${DB_POOL_MIN_IDLE:2}
       connection-timeout: 3000
@@ -38,7 +38,7 @@ spring:
 
   kafka:
     bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS}
-    # Producer tuning rationale (applied 2026-04-30, see SCALING_AND_IMPROVEMENTS.md §2.6):
+    # Producer tuning rationale:
     #   - acks=all + enable.idempotence=true: exactly-once delivery semantics; required
     #     for the transactional outbox so a retry never produces a duplicate event.
     #   - compression-type=zstd: ~60–70% size reduction on JSON payloads, cheaper than

@@ -14,7 +14,7 @@ import java.util.List;
 /**
  * Publishes promotion lifecycle events to Kafka.
  *
- * <p>Targeting (§3.x): if the promotion has one or more {@link PromotionUserTarget}
+ * <p>Targeting: if the promotion has one or more {@link PromotionUserTarget}
  * rows, a per-user event is published for each resolvable recipient (email +
  * name looked up from user-service). When there are no targets — or none can be
  * resolved — the publisher falls back to a single broadcast event with no

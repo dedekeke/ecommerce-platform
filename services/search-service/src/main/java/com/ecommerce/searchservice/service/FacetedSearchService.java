@@ -46,7 +46,7 @@ import java.util.Map;
 import java.util.Optional;
 
 /**
- * Faceted search (§3.12).
+ * Faceted search.
  *
  * <p>Builds a single Elasticsearch query that:
  * <ol>

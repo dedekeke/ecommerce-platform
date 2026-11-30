@@ -119,7 +119,7 @@ spring:
         - RemoveRequestHeader=X-Internal-Service-Token
 
       # ------------------------------------------------------------------
-      # Route configuration policy (see docs/API_VERSIONING.md):
+      # Route configuration policy:
       #   - Unversioned routes (`/api/<resource>/**`) remain active for legacy
       #     clients. They are stamped with a `Deprecation: true` and a
       #     `Sunset:` response header so callers can migrate at their own pace.
@@ -601,7 +601,7 @@ spring:
                 redis-rate-limiter.burstCapacity: 400
                 redis-rate-limiter.requestedTokens: 1
 
-        # ---------- Review Service (NEW: §3.4) ----------
+        # ---------- Review Service ----------
         - id: review-service
           uri: lb://review-service
           predicates:

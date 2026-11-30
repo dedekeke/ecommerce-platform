@@ -24,7 +24,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 /**
- * Unit tests for {@link CurrencyRateRefreshJob} (§3.5).
+ * Unit tests for {@link CurrencyRateRefreshJob}.
  *
  * <p>Covers the three behaviours that matter: the feature-flag gate, the
  * idempotent upsert (insert new + update existing), and graceful degradation

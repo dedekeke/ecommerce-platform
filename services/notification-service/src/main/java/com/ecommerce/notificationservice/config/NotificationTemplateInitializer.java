@@ -69,7 +69,7 @@ public class NotificationTemplateInitializer implements CommandLineRunner {
                 .active(true)
                 .build());
 
-        // Cart Abandonment Recovery Template (§3.10)
+        // Cart Abandonment Recovery Template
         insertIfAbsent(NotificationTemplate.builder()
                 .code("CART_ABANDONED")
                 .name("Cart Abandonment Reminder")

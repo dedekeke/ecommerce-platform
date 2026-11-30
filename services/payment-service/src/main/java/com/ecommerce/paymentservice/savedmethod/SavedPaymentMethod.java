@@ -12,7 +12,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import java.time.LocalDateTime;
 
 /**
- * Tokenized payment instrument owned by a user (§3.9).
+ * Tokenized payment instrument owned by a user.
  *
  * <p>Sensitive PAN data is never stored — only the upstream {@code providerId}
  * token plus display-only fields ({@code last4}, {@code brand},

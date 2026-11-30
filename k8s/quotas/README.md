@@ -1,6 +1,6 @@
 # Resource Quotas + LimitRanges
 
-> Back to [README](../../README.md). Scaling-doc reference: §5.5.
+> Back to [README](../../README.md).
 
 Per-namespace resource ceilings prevent any single bounded context (or tenant, when multi-tenancy lands) from starving its neighbours. Defined as `ResourceQuota` + `LimitRange`.
 

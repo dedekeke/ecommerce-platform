@@ -1,5 +1,5 @@
 /**
- * Shared feature-flag SDK — framework-agnostic core (§4.6).
+ * Shared feature-flag SDK — framework-agnostic core.
  *
  * Single source of truth consumed by shell-app and every MFE via the
  * @ecommerce/shared-ui path alias. Intentionally has zero runtime dependencies

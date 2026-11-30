@@ -1,5 +1,5 @@
 # =============================================================================
-# §2.5 GraalVM Native Image Dockerfile for API Gateway (proof-of-concept)
+# GraalVM Native Image Dockerfile for API Gateway (proof-of-concept)
 # Build:   docker build -f infrastructure/api-gateway/Dockerfile.native -t api-gateway:native .
 # Runtime: ~50-80 MB image, <1s startup, ~80-120 MB RSS.
 # Trade-off: 5-10 min build time vs ~30s for the JVM image.

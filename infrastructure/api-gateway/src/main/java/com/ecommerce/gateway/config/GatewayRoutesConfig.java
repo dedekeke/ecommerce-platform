@@ -14,8 +14,8 @@ import org.springframework.http.HttpMethod;
  * {@code application.yml}).
  *
  * <p>The unversioned routes here are kept for backwards compatibility and
- * stamped with {@code Deprecation: true} + a {@code Sunset:} header per
- * {@code docs/API_VERSIONING.md}. Versioned (`/api/v1/...`) routes are
+ * stamped with {@code Deprecation: true} + a {@code Sunset:} header.
+ * Versioned (`/api/v1/...`) routes are
  * defined alongside and strip the {@code /v1} prefix so backend services do
  * not need to know about the gateway's versioning scheme.
  */
@@ -294,7 +294,7 @@ public class GatewayRoutesConfig {
                 .uri("lb://recommendation-service")
             )
 
-            // ---------------- Review Service (NEW: §3.4) ----------------
+            // ---------------- Review Service ----------------
             .route("review-service-prog", r -> r
                 .path("/api/reviews/**")
                 .filters(f -> f

@@ -53,7 +53,6 @@ api-gateway:
   # (RFC1918); the private-range default is broadly correct across CNIs but MUST
   # be narrowed to this cluster's real ingress/pod CIDR — override here or per env
   # (values-prod.yaml / --set api-gateway.config.GATEWAY_TRUSTED_PROXIES=<cidr>).
-  # See docs/SECURITY.md → "Trusted proxy configuration (deploy checklist)".
   config:
     GATEWAY_TRUSTED_PROXIES: "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
   replicaCount: 1

@@ -1,6 +1,6 @@
 # Secret Management — External Secrets Operator + Vault
 
-> Back to [README](../../README.md). Scaling-doc reference: §5.4.
+> Back to [README](../../README.md).
 
 ## Why
 
@@ -107,6 +107,6 @@ platform standard. No cipher-text in git, live rotation, audited reads.
 | `mysql-externalsecret.yaml` | MySQL credentials |
 | `mongo-externalsecret.yaml` | MongoDB root credentials |
 | `auth0-externalsecret.yaml` | Auth0 client + tenant secrets |
-| `stripe-externalsecret.yaml` | Stripe API keys (placeholder for §3.9 follow-up) |
+| `stripe-externalsecret.yaml` | Stripe API keys (placeholder for the saved-payment-methods follow-up) |
 | `services/secretstores.yaml` | One least-privilege `SecretStore` per backend service (`eso-<svc>` role) |
 | `services/<svc>-externalsecret.yaml` | Per-service `<svc>-secret` (12 services) |

@@ -115,7 +115,7 @@ open results/order-flow-report/index.html
 - **Concurrent Users**: Number of active users
 - **Resource Usage**: CPU, Memory, Database connections
 
-### Performance Targets (from plan.md)
+### Performance Targets (from [docs/ROADMAP.md](../../../../../docs/ROADMAP.md#performance-targets))
 - API response time: p95 < 200ms
 - gRPC call latency: p95 < 50ms
 - Throughput: 100+ orders per minute

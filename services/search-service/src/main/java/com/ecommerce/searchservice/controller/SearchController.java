@@ -53,7 +53,7 @@ public class SearchController {
     }
 
     /**
-     * Faceted search (§3.12). Returns matching products plus
+     * Faceted search. Returns matching products plus
      * {@code category}, {@code brand}, {@code priceRange} and {@code rating}
      * facets. Filters narrow the result set <em>and</em> the facet counts.
      *

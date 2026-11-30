@@ -25,7 +25,7 @@ logging:
 # Full-rate (1.0) sampling inherited from the base profile floods the single
 # Zipkin collector + single-node Elasticsearch backend under load. Env-tunable
 # (TRACING_SAMPLING_PROBABILITY_PROD) so ops can retune without a redeploy;
-# defaults to 10%. See docs/TRACING_SETUP.md.
+# defaults to 10%.
 management:
   tracing:
     sampling:

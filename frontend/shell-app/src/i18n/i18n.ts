@@ -6,7 +6,7 @@ import vi from './locales/vi.json'
 import es from './locales/es.json'
 
 /**
- * §3.5 i18n bootstrap. Detection order: localStorage → navigator → 'en'.
+ * i18n bootstrap. Detection order: localStorage → navigator → 'en'.
  * Uses the same `user-preferences-storage` key as zustand so a stored
  * `language` survives a page reload regardless of which path set it.
  *

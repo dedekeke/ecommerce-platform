@@ -180,11 +180,11 @@
     </build>
 
     <!--
-      §2.5 Spring Boot AOT + GraalVM Native Image (proof-of-concept).
+      Spring Boot AOT + GraalVM Native Image (proof-of-concept).
       Activate with:  mvn -Pnative -DskipTests native:compile
       Requires GraalVM 21+ on PATH (native-image binary). The JVM build
       remains unchanged when this profile is not active, so existing CI is
-      unaffected. See docs/NATIVE_IMAGE.md.
+      unaffected.
     -->
     <profiles>
         <profile>

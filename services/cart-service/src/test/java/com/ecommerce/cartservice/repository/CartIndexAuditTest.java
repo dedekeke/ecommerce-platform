@@ -17,7 +17,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * Verifies that the V2__Add_perf_indexes Flyway migration created the
- * performance index documented in DB_INDEX_AUDIT.md. Runs against real
+ * performance index. Runs against real
  * Postgres via Testcontainers so we exercise the same DDL path production uses.
  */
 @DataJpaTest

@@ -210,7 +210,7 @@ docker exec -it kafka kafka-topics --bootstrap-server localhost:9092 --delete --
 
 ## Performance Targets
 
-Tests verify the following performance targets (from plan.md):
+Tests verify the following performance targets (from [docs/ROADMAP.md](../docs/ROADMAP.md#performance-targets)):
 
 | Metric | Target | Test |
 |--------|--------|------|
@@ -379,7 +379,6 @@ Examples:
 
 ## Documentation
 
-- [Integration Patterns](../docs/INTEGRATION_PATTERNS.md) - Detailed integration patterns and API contracts
 - [JMeter Guide](src/test/resources/jmeter/README.md) - JMeter load testing guide
 - [Architecture](../docs/ARCHITECTURE.md) - Overall system architecture
 

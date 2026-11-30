@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
 
 /**
- * Real Stripe-backed tokenization adapter for §3.9 (activated when {@code payment.provider=stripe}).
+ * Real Stripe-backed tokenization adapter (activated when {@code payment.provider=stripe}).
  *
  * <p>The {@code token} is a Stripe PaymentMethod id ({@code pm_...}) returned by Stripe.js on the
  * client. The adapter retrieves the PaymentMethod from Stripe to obtain display-only card

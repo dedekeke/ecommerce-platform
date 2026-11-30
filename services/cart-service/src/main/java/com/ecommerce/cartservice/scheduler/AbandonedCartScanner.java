@@ -20,7 +20,7 @@ import java.util.List;
 
 /**
  * Scans for abandoned carts and publishes {@code cart.abandoned} events for
- * the notification-service to pick up (§3.10).
+ * the notification-service to pick up.
  *
  * <p>Runs daily at 3 AM by default (config: {@code cart.abandonment.scan-cron}).
  * A cart is considered abandoned and email-eligible when:

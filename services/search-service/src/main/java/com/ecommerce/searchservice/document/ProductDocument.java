@@ -40,7 +40,7 @@ public class ProductDocument {
     private String category;
 
     /**
-     * Brand keyword, used by the faceted-search aggregation (§3.12).
+     * Brand keyword, used by the faceted-search aggregation.
      */
     @Field(type = FieldType.Keyword)
     private String brand;

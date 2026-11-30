@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 /**
- * Inbound request for the {@code GET /api/search} faceted endpoint (§3.12).
+ * Inbound request for the {@code GET /api/search} faceted endpoint.
  *
  * <p>Built from query string parameters by {@link com.ecommerce.searchservice.controller.SearchController}.
  * Filters are AND-combined and applied via a {@code bool.filter} clause so

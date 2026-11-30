@@ -13,7 +13,7 @@ import java.util.List;
 /**
  * Polls the {@code subscriptions} table at a fixed interval and fires each due
  * subscription through {@link SubscriptionRunner} — which wraps the order
- * creation in its own {@code REQUIRES_NEW} transaction (§3.6).
+ * creation in its own {@code REQUIRES_NEW} transaction.
  *
  * <p>Idempotency safeguard: a subscription whose {@code lastRunAt} is within
  * {@link #DEDUP_WINDOW} of "now" is skipped. This protects against the

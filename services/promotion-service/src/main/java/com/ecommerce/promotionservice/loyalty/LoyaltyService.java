@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Loyalty service (§3.7).
+ * Loyalty service.
  *
  * <p>Two responsibilities:
  * <ol>

@@ -16,7 +16,7 @@ import java.util.stream.Collectors;
 
 /**
  * Periodically refreshes the {@code currency_rates} pivot table from an
- * external FX provider (§3.5).
+ * external FX provider.
  *
  * <p>The table is seeded once by Flyway (V4) and was previously refreshed
  * manually by ops. This job pulls fresh rates on a configurable cadence

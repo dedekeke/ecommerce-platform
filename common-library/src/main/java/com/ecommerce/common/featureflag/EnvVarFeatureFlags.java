@@ -6,7 +6,7 @@ import org.springframework.core.env.Environment;
  * Environment-variable-backed implementation of {@link FeatureFlags}.
  *
  * <p>This is a deliberate stop-gap until the platform crosses the
- * ~10-active-flags threshold (see {@code docs/FEATURE_FLAGS.md}) and switches
+ * ~10-active-flags threshold and switches
  * to a real provider (Unleash). It supports two patterns:
  * <ul>
  *   <li><strong>Boolean toggles</strong> — {@code FEATURE_FLAG_<NAME>=true|false}</li>

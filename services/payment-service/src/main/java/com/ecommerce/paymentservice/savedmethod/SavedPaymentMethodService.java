@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 /**
- * Saved payment-method service (§3.9).
+ * Saved payment-method service.
  *
  * <p>Owns the persistence concerns; delegates token tokenization to a
  * {@link PaymentProviderAdapter}. The first row attached for a user is

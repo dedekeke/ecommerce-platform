@@ -23,7 +23,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 /**
- * Unit tests for {@link SubscriptionScheduler} (§3.6).
+ * Unit tests for {@link SubscriptionScheduler}.
  *
  * <p>The scheduler is now a thin poller: it queries due rows, applies the dedup
  * window, and delegates each row to {@link SubscriptionRunner} (which owns the

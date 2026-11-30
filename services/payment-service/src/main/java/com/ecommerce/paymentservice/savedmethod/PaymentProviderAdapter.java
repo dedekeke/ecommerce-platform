@@ -1,7 +1,7 @@
 package com.ecommerce.paymentservice.savedmethod;
 
 /**
- * Abstraction over the upstream tokenization provider for §3.9.
+ * Abstraction over the upstream tokenization provider.
  *
  * <p>The current production binding is {@link MockStripeAdapter}. Swapping in
  * the real Stripe SDK is one diff: drop a {@code StripePaymentProviderAdapter}

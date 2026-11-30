@@ -13,7 +13,7 @@ Related runbooks (cross-linked, not duplicated here):
 | Incident triage, rollback details, DR drills | [OPERATIONS_RUNBOOK.md](OPERATIONS_RUNBOOK.md) |
 | Backup schedules, restore procedures, RTO/RPO | [BACKUP_AND_DR.md](BACKUP_AND_DR.md) |
 | Trusted-proxy deploy checklist, auth model | [SECURITY.md](SECURITY.md#trusted-proxy-configuration-deploy-checklist) |
-| DB `max_connections` sizing vs replica counts | [db-connection-budget.md](db-connection-budget.md) |
+| DB `max_connections` sizing vs replica counts | [ARCHITECTURE.md](ARCHITECTURE.md#patterns-in-this-codebase) (connection budget) |
 | Kubernetes manifests reference | [../k8s/README.md](../k8s/README.md) |
 | Helm umbrella chart reference | [../helm/ecommerce/README.md](../helm/ecommerce/README.md) |
 
@@ -98,7 +98,7 @@ Auth0 values can stay placeholders for backend-only work: every service in `dock
 
 - **Image**: `IMAGE_TAG` — must be an immutable SemVer; `:latest` is forbidden by the tagging policy in the compose header.
 - **Datastores**: `POSTGRES_USER/PASSWORD/DB`, `MYSQL_ROOT_PASSWORD/USER/PASSWORD`, `MONGO_INITDB_ROOT_USERNAME/PASSWORD`, `REDIS_PASSWORD`, `ELASTIC_PASSWORD`, `SPRING_DATASOURCE_USERNAME/PASSWORD`.
-- **Connection ceilings**: `POSTGRES_MAX_CONNECTIONS`, `MYSQL_MAX_CONNECTIONS` — **required, no `:-` defaults**; an unset value renders `max_connections=` and the DB container fails to start. Size per [db-connection-budget.md](db-connection-budget.md).
+- **Connection ceilings**: `POSTGRES_MAX_CONNECTIONS`, `MYSQL_MAX_CONNECTIONS` — **required, no `:-` defaults**; an unset value renders `max_connections=` and the DB container fails to start. Size per the connection budget in [ARCHITECTURE.md](ARCHITECTURE.md#patterns-in-this-codebase).
 - **Auth0**: `AUTH0_DOMAIN`, `AUTH0_ISSUER_URI`, `AUTH0_AUDIENCE`, `AUTH0_CLIENT_ID`, `AUTH0_CLIENT_SECRET`.
 - **Mail / payments / storage**: `MAIL_*`, `STRIPE_API_KEY`, `S3_BUCKET`, `S3_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`.
 - **Config server git backend**: `CONFIG_GIT_URI`, `CONFIG_GIT_USERNAME`, `CONFIG_GIT_PASSWORD`.
@@ -159,7 +159,7 @@ Key host ports (dev compose):
 ./scripts/stop-all-services.sh    # kills Maven PIDs only — docker compose down separately
 ```
 
-`run-all-services.sh` starts services in this order with 5s gaps: eureka-server, config-server, user, product, cart, order, payment, inventory, notification, search, media, promotion, api-gateway, then product-catalog-mfe + shell-app. It uses Spring profiles `local,personal` — copy the per-service `application-personal.yml.example` files first (see [LOCAL_DEV_PROFILE.md](LOCAL_DEV_PROFILE.md)).
+`run-all-services.sh` starts services in this order with 5s gaps: eureka-server, config-server, user, product, cart, order, payment, inventory, notification, search, media, promotion, api-gateway, then product-catalog-mfe + shell-app. It uses Spring profiles `local,personal` — copy the per-service `application-personal.yml.example` files first (see [QUICKSTART.md](QUICKSTART.md#local-credentials-personal-profile)).
 
 > Do not run `setup-local-dev.sh` (which containerises eureka) and then `run-all-services.sh` (which starts eureka via Maven) without stopping the container first — both bind 8761.
 
@@ -321,7 +321,8 @@ The deploy job declares `environment: production`. The gate is **GitHub environm
   kubectl -n ecommerce-prod logs deploy/api-gateway | grep "ClientIpResolver initialised"
   ```
 - **`SECURITY_ENABLED=true`** everywhere (hardcoded in prod compose; confirm in k8s ConfigMaps) with real `AUTH0_ISSUER_URI` / `AUTH0_AUDIENCE`.
-- **`POSTGRES_MAX_CONNECTIONS` / `MYSQL_MAX_CONNECTIONS`** — must satisfy the [connection budget](db-connection-budget.md) at max replica counts (KEDA can scale order/payment to 8).
+- **`POSTGRES_MAX_CONNECTIONS` / `MYSQL_MAX_CONNECTIONS`** — must satisfy the [connection budget](ARCHITECTURE.md#patterns-in-this-codebase) at max replica counts (KEDA can scale order/payment to 8).
+- **Managed DBs (k8s/Helm)** — Postgres/MySQL are external there, so set `max_connections` on the managed instance: Postgres ≥ 186 (order 12×8, payment 5×8, inventory 5×4, user/cart 5×2, +10 reserve), MySQL ≥ 84 (product/promotion). Provider defaults (often 100) exhaust Hikari once order/payment scale out.
 - **Image tags** — immutable SemVer only, never `:latest` (policy in the `docker-compose.prod.yml` header).
 - **`TRACING_SAMPLING_PROBABILITY_PROD`** — keep ≈0.1; full-rate tracing overwhelms the single Zipkin collector.
 - **Secrets** via Vault + ESO ([k8s/secrets/README.md](../k8s/secrets/README.md)); remember the documented convention that `remoteRef.key` is the logical path (`services/payment-service`), never `kv/data/...`.

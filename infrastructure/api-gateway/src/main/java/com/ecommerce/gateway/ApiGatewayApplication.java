@@ -17,7 +17,7 @@ import org.springframework.context.annotation.ImportRuntimeHints;
  * - Rate limiting
  *
  * <p>{@code @ImportRuntimeHints} wires reflection metadata for GraalVM
- * native image builds (§2.5). It is a no-op on the JVM.
+ * native image builds. It is a no-op on the JVM.
  */
 @SpringBootApplication
 @EnableDiscoveryClient
